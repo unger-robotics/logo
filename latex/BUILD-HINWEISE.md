@@ -697,9 +697,12 @@ pdftotext -layout <notiz>.pdf - | grep -n '^ *KI '             # die Kopfzeile
 kein anderer Filter abdeckt:
 
 1. **Titel doppelt:** Ist die erste Überschrift eine H1 mit dem Text des
-   Titels, entfällt sie; der Titelblock zeigt ihn schon. Bleibt keine H1,
-   rücken alle Überschriften eine Ebene auf, damit `\section` die oberste
-   Ebene ist und die Kopfzeile rechts füllt. Der Titel im YAML-Kopf und die H1
+   Titels, entfällt sie; der Titelblock zeigt ihn schon. Die Überschriften
+   darunter rücken bis zur nächsten H1 eine Ebene auf, damit `\section` die
+   oberste Ebene ist und die Kopfzeile rechts füllt. Eine spätere H1 wie
+   `# Quellen` bleibt samt Unterpunkten, wie sie ist. Ohne das Aufrücken
+   stünde bei `# Titel` / `## Abschnitte` / `# Quellen` in der Kopfzeile bis
+   zu den Quellen nur „Inhaltsverzeichnis“. Der Titel im YAML-Kopf und die H1
    müssen dafür wörtlich gleich sein. Ein gerades `"` am Ende eines Titels
    schneidet das `sed` im Makefile ab: typografische Anführungszeichen „…“
    verwenden.

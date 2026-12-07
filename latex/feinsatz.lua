@@ -2,9 +2,10 @@
 -- (BUILD-HINWEISE §19). Läuft als letzter Filter, nach querformat.lua.
 --
 --   1. H1 = Titel: Steht als erste Überschrift eine H1 mit demselben Text wie
---      `titel`, entfällt sie (der Titelblock zeigt den Titel schon). Gibt es
---      danach keine H1 mehr, rücken alle Überschriften eine Ebene auf, damit
---      die oberste Gliederungsebene \section ist (Kopfzeile rechts, §4.3).
+--      `titel`, entfällt sie (der Titelblock zeigt den Titel schon). Die
+--      Überschriften darunter rücken bis zur nächsten H1 eine Ebene auf, damit
+--      die oberste Gliederungsebene \section ist (Kopfzeile rechts). Spätere
+--      H1 wie „# Quellen“ bleiben samt ihren Unterpunkten, wie sie sind.
 --   2. Zusammenhalt vor Zitat und Kasten (§14): Ein Absatz, der auf „:“ endet,
 --      bleibt mit dem Anfang des folgenden Zitats oder Callouts auf einer Seite;
 --      Überschriften direkt davor gehen mit. Code, Tabellen und Grafiken regeln
@@ -37,11 +38,13 @@ local function titel_h1(doc)
     if b.t == "Header" then
       if b.level ~= 1 or pandoc.utils.stringify(b) ~= titel then return end
       doc.blocks:remove(i)
-      for _, c in ipairs(doc.blocks) do
-        if c.t == "Header" and c.level == 1 then return end
+      for j = i, #doc.blocks do
+        local c = doc.blocks[j]
+        if c.t == "Header" then
+          if c.level == 1 then return end
+          c.level = c.level - 1
+        end
       end
-      doc.blocks = doc.blocks:walk({ Header = function(h)
-        h.level = math.max(1, h.level - 1); return h end })
       return
     end
   end

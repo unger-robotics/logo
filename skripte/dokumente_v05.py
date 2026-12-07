@@ -2,7 +2,8 @@
 """Styleguide und Präsentation v05 als PDF (ReportLab), A4 quer.
 
 Aufruf aus dem Projektordner (braucht reportlab, pillow, rsvg-convert, git):
-    python3 skripte/dokumente_v05.py
+    skripte/.venv/bin/python skripte/dokumente_v05.py
+(Umgebung: python3 -m venv skripte/.venv && skripte/.venv/bin/pip install -r skripte/requirements.txt)
 Erzeugt dokumente/logo-jan-styleguide-v05.pdf und
 dokumente/logo-jan-praesentation-v05.pdf. Bilder kommen aus master/ und
 export/ (vorher sh skripte/export.sh), das v04-Logo für den Vergleich aus Git

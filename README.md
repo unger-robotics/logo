@@ -50,8 +50,11 @@ make             # notizen/*.md -> PDF daneben
 make farbblatt   # latex/AMR-Dashboard-Farbdesign.tex -> dokumente/
 make clean       # erzeugte PDFs löschen
 sh skripte/export.sh              # PNG/PDF-Exporte aus den Master-SVGs
-python3 skripte/dokumente_v05.py  # Styleguide und Präsentation v05
+skripte/.venv/bin/python skripte/dokumente_v05.py  # Styleguide und Präsentation v05
 ```
+
+Python-Umgebung für `skripte/` einmalig anlegen:
+`python3 -m venv skripte/.venv && skripte/.venv/bin/pip install -r skripte/requirements.txt`
 
 Der Slug `bus-bot-berg` und der Tippfehler `preasentation` (bis v04) sind
 historisch und bleiben absichtlich.

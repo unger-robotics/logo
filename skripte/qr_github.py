@@ -10,7 +10,7 @@ Style (\\AmrBrandURL) weiter auf https://github.com/unger-robotics.
 Ruhezone 4 Module im Bild. Ein Modul = 1 Einheit; die Größe (0,40 mm je Modul)
 bestimmt der Style.
 
-Aufruf (aus dem Projektordner, braucht segno und rsvg-convert):  python3 skripte/qr_github.py
+Aufruf (aus dem Projektordner, braucht segno und rsvg-convert):  skripte/.venv/bin/python skripte/qr_github.py
 """
 from pathlib import Path
 import subprocess

@@ -1,0 +1,5 @@
+# Pakete für die Python-Skripte in skripte/ (Umgebung: skripte/.venv)
+reportlab
+segno
+fonttools
+pillow

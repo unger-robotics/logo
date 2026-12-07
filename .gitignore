@@ -9,3 +9,6 @@ images/**/*.pdf
 latex/*.aux
 latex/*.log
 latex/*.out
+
+# Python-Umgebung der Skripte (python3 -m venv skripte/.venv, Pakete aus skripte/requirements.txt)
+skripte/.venv/

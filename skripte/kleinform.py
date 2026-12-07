@@ -7,7 +7,7 @@ ohne Code-Streifen (Hex-Werte, Binärwerte, ROBOTER-Buchstaben) und ohne die
 Glyphen-Definitionen dafür. Einsatz unter 160 px oder unter 15 mm, wo der
 Code-Streifen nur noch Textur wäre (Notizkopf, Favicon).
 
-Aufruf aus dem Projektordner: python3 skripte/kleinform.py
+Aufruf aus dem Projektordner: skripte/.venv/bin/python skripte/kleinform.py
 Danach die Exporte: sh skripte/export.sh
 """
 import re

@@ -3,7 +3,7 @@ title: Design-Farben — Cover/Logo „Bus. Roboter. Kraft & Ausdauer. Stock & K
 type: referenz
 projekt: cover-bus-bot-berg
 erstellt: 2026-07-28
-geändert: 2026-12-07 (Logo und Plakette v05 mit Linienrot, Kleinform und Werkstatt-Gruppe; ausführliche Fassung der Farb-Doku im ersten Git-Commit)
+geändert: 2026-12-07 (Logo und Plakette v06 mit Obus und Beruf-Gruppe; ausführliche Fassung der Farb-Doku im ersten Git-Commit)
 tags: [design, farben, cover, logo, whatsapp, github]
 quellen:
   - AMR-Dashboard Design-Tokens
@@ -14,13 +14,16 @@ quellen:
 
 # Design-Farben — Cover/Logo „Bus. Roboter. Kraft & Ausdauer. Stock & Klinge.“
 
-Stand v05 (07.12.2026). Master sind die Vektordateien
+Stand v06 (07.12.2026). Master sind die Vektordateien
 `master/logo-jan-quadrat.svg` (1080×1080, kreissicher, Schutzzone r=505),
 `master/logo-jan-status.svg` (1080×1920), `master/logo-jan-rund.svg`
 (Kreisbeschnitt) und die Kleinform `master/logo-jan-rund-klein.svg`. Die PNG-Master
 `master/cover-bus-bot-berg-final-{quadrat,status}.png` sind daraus gerendert.
 Einsatz als allgemeines Logo (GitHub, Google-Konto, Handy-Kontakt, WhatsApp).
-Eigenständig daneben: `master/plakette-jan.svg` (siehe Plakette).
+Eigenständig daneben: `master/plakette-jan.svg` (siehe Plakette). Die Piktogramme
+Obus, Diagnose, Datenbus und Mechanik liegen einzeln als
+`master/piktogramm-*.svg`; Logo-Obus, Plakette und Piktogramme erzeugt
+`skripte/obus_beruf.py`.
 
 ## Palette
 
@@ -35,7 +38,7 @@ Eigenständig daneben: `master/plakette-jan.svg` (siehe Plakette).
 
 Bedeutung: zwei Seiten einer Medaille. Oben links Sport (Kettlebell mit
 Pulslinie, gekreuzte Stock und Klinge) in Basis auf Rot, unten rechts Technik
-(Bus, Roboterarm) in Cyan auf Basis; Basis + Cyan = Robotik (AMR),
+(Obus, Roboterarm) in Cyan auf Basis; Basis + Cyan = Robotik (AMR),
 Rot = Sport. Auf der Diagonale steht das Wort
 ROBOTER als Code, je Buchstabe ein Byte: auf der roten Seite der Hex-Wert
 (weiß), auf der dunklen der Binärwert (Terminal-Grün) und darunter der
@@ -70,7 +73,7 @@ ein Rot `amrred` = `#C1121F` für Tags und Gefahr-Kästen; Code-Farben
 
 | Zeile                 | Bereich    | Steht für                             | Piktogramm               |
 |-----------------------|------------|---------------------------------------|--------------------------|
-| **BUS.**              | Beruf      | Busmechaniker                         | Stadtbus, Seitenansicht  |
+| **BUS.**              | Beruf      | [Ort]er Obus; Beruf: Kfz-Mechatroniker (Meister) | Obus, Seitenansicht, Stromabnehmer am Fahrdraht |
 | **ROBOTER.**          | Technik    | AMR-Projekt, Fahrzeugtechnik          | Knickarm mit Greifer     |
 | **KRAFT & AUSDAUER.** | Sport      | Eisen + Laufen, OCR, Triathlon, Hyrox | Kettlebell und Pulslinie |
 | **STOCK & KLINGE.**   | Kampfkunst | Filipino Martial Arts (Kali)          | Stock und Klinge gekreuzt |
@@ -80,13 +83,19 @@ ein Rot `amrred` = `#C1121F` für Tags und Gefahr-Kästen; Code-Farben
   Halbscheibe, die beiden Piktogramme parallel zur Diagonale versetzt; alle
   vier liegen punktsymmetrisch zur Bildmitte. Kein Text im Logo, keine
   LED-Quadrate.
+- Obus: Stangenfuß zwischen Fahrzeugmitte und hinterem Drittel, Stange schräg
+  nach hinten oben, Schleifschuh am Fahrdraht; in der Seitenansicht decken
+  sich beide Stangen und beide Drähte, sichtbar ist je eins. Fahrtrichtung
+  links, damit Stange und Draht vom Code-Streifen weg zeigen; Strich 14 px wie
+  die Pulslinie. Abstand zum Code-Streifen 48 px (Regel: oben mindestens
+  44 px, unten mindestens 22 px vom Streifen), 66 px zum Roboterarm.
 - Piktogramme als eigene Vektorformen; Code-Zeilen in JetBrains Mono.
 
 ## Plattform-Regel
 
 Überall dieselbe Datei — nie neu zuschneiden, nie umfärben, keine
-Dark-Mode-Variante. Nur die Kleinform, sonst keine Varianten. Seit v05
-Profilbilder neu hochladen (Buchstaben in Linienrot).
+Dark-Mode-Variante. Nur die Kleinform, sonst keine Varianten. Seit v06
+Profilbilder neu hochladen (Obus).
 
 | Einsatz                                              | Datei                                        |
 |------------------------------------------------------|----------------------------------------------|
@@ -97,7 +106,8 @@ Profilbilder neu hochladen (Buchstaben in Linienrot).
 | Druck, beliebige Größe                               | `master/logo-jan-{quadrat,status,rund,rund-klein}.svg` |
 
 Lesbarkeit [messung: Render]: alle vier Piktogramme bis etwa 64 px Kreis
-unterscheidbar, auch im Notiz-Kopf (10,6 mm, dort die Kleinform). Kontrast
+unterscheidbar, auch im Notiz-Kopf (10,6 mm, dort die Kleinform); Stromabnehmer
+und Fahrdraht bis 96 px klar, bei 64 px als Strich über dem Dach. Kontrast
 [eigene Rechnung, WCAG 2]: Cyan auf Basis 12,1:1, Linienrot auf Basis
 4,96:1, Basis auf Rot 3,0:1.
 
@@ -128,6 +138,14 @@ Status-Spruch (WhatsApp-Info, spiegelt das Logo Zeile für Zeile):
 | 07.12.2026 | v05: Kleinform `logo-jan-rund-klein.svg` ohne Code-Streifen | unter 160 px oder 15 mm ist der Streifen nur Textur; Diagonale bleibt als Linie |
 | 07.12.2026 | Plakette v05: Werkstatt-Gruppe (Ring-Maul-Schlüssel, CAN-Signal) | der Beruf kam nur als Bus-Umriss vor; Schlüssel rot als Gerät, CAN in Cyan |
 | 07.12.2026 | Plakette v05: Figur mit Stock in Grundstellung, Schlüssel in der anderen Hand | erhobener Stock zum Bus las sich wie Winken |
+| 07.12.2026 | v06: Obus statt Bus, in Logo und Plakette Fahrtrichtung links | [Ort]er Obus; Beruf Kfz-Mechatroniker statt „ÖPNV“; gespiegelt, weil Stange und Draht über dem Heck an den Code-Streifen stießen |
+| 07.12.2026 | v06: ein Stromabnehmer, ein Fahrdraht statt zwei Stangen an zweipoliger Fahrleitung | Seitenansicht: beide Stangen und Drähte decken sich (Entscheidung nach Entwurf) |
+| 07.12.2026 | v06: drei Berufs-Piktogramme Diagnose, Datenbus, Mechanik | Beruf als drei Ebenen: vom Laptop über den CAN-Bus zum Zahnrad |
+| 07.12.2026 | v06: Diagnose nur Laptop, ohne Kabel und ohne CAN-Signal | Stecker las sich als Maus, Signal überfrachtete den Bildschirm |
+| 07.12.2026 | v06: Datenbus mit SG1 bis SG4, zwei Datenleitungen, ohne Abschlusswiderstände | Vernetzung über CAN lesbar; Widerstände wirkten wie Endkappen |
+| 07.12.2026 | v06: Plakette mit Beruf-Gruppe statt Werkstatt, rechts unter dem Obus; Roboter-Gruppe in die Bahnschleife | Beruf als Gruppe wie Kali und Sport; nah am Obus, Bahn endet beim Beruf |
+| 07.12.2026 | v06: Figur ohne Stock, grüßt mit erhobener Hand; roter Laptop auf dem Werkstattwagen | Stock vor dem Obus las sich wie Winken; Laptop ist das Gerät (Rot) |
+| 07.12.2026 | v06: Diagnose-Laptop Rot, Zahnradpaar Cyan | Laptop ist das Gerät der Beruf-Gruppe, wie in der Szene am Obus |
 
 Verworfene Farben: Ziegelrot `#A83028`, Slate `#111820`, Off-White
 `#F0EDE7`, Lime `#00FF66` (für das Logo verworfen, im Dashboard weiter
@@ -135,44 +153,42 @@ Verworfene Farben: Ziegelrot `#A83028`, Slate `#111820`, Off-White
 
 ## Plakette
 
-`master/plakette-jan.svg` (1600×1000, PNG in `export/`), Stand v05
+`master/plakette-jan.svg` (1600×1000, PNG in `export/`), Stand v06
 (07.12.2026), nach dem Muster der Pioneer-Plakette, eigenständig neben dem
 Logo:
 
-- **Einheit:** unten rechts, als Gegenstück zum Logo unten links, ein Bit:
-  zwei Kreise mit 0 und 1, verbunden wie die zwei Zustände des Wasserstoffs
-  bei Pioneer.
+- **Einheit:** unten rechts ein Bit: zwei Kreise mit 0 und 1, verbunden wie
+  die zwei Zustände des Wasserstoffs bei Pioneer.
 - **Karte:** das Kali Clock System, zerlegt in zwei Teile. Die Uhr wie in der
   Vorlage aus dem Urlaub 2026: Pfeile nach außen nur an den Stunden mit
   Zahl, Linien 1–7, 11–5 und 3–9 durch die Mitte, 12–6 gestrichelt; du
   stehst in der Mitte, der Zeiger zeigt auf 12 = vorn. Daneben die
-  Schrittarbeit als Koordinatensystem (Achsen, Raster, gestrichelte
-  Diagonalen, idealisiert 45° wie in der Fußarbeit-Skizze): vorderes
-  Dreieck (Cyan), Querlinie (Weiß), hinteres Dreieck (Linienrot).
-- **Maßstab:** oben rechts eine Figur vor einem Stadtbus, den Stock schräg vor
-  dem Körper in Grundstellung (Spitze oben, nicht zum Bus), in der anderen
-  Hand einen Schraubenschlüssel.
-- **Code:** rechts das Wort ROBOTER in Cyan, je Zeile links Hex, in der
-  Mitte der Buchstabe, rechts Binär (`0x52  R  0b0101.0010`); links daneben der
-  Roboterarm (Cyan).
-- **Werkstatt:** in der Bahnschleife unten links ein Ring-Maul-Schlüssel (Rot)
-  und ein CAN-Signal als Messkurve (Cyan), CAN-H und CAN-L spiegelbildlich,
-  vier Bit lang. Steht für den Beruf: Kfz-Meister, Arbeit an Bussen.
-- **Gruppen:** Kali als Dreieck (oben Stock und Klinge, unten links die Uhr,
-  unten rechts die Schrittarbeit), Sport in der Mitte als Dreieck (oben
-  Kettlebell mit Pulslinie für Kraft und Ausdauer, unten links Hindernislauf
-  mit Figur über einer Wand, unten rechts Triathlon als Dreieck aus Rad,
-  Wellen und Läufer; in der Mitte Mobilität als Yoga im Schneidersitz) und
-  Roboter (Roboterarm und Tabelle), dazu die Werkstatt. Alle Piktogramme etwa
-  gleich hoch; groß ist nur der Bus als Maßstab.
+  Schrittarbeit als Koordinatensystem: vorderes Dreieck (Cyan), Querlinie
+  (Weiß), hinteres Dreieck (Linienrot).
+- **Maßstab:** oben rechts eine Figur vor einem Obus (Umriss, Fahrtrichtung
+  links wie im Logo, ein Stromabnehmer am Fahrdraht). Die Figur grüßt mit
+  erhobener Hand wie bei Pioneer; neben ihr ein roter Laptop auf dem
+  Werkstattwagen, ein Kabel führt zum Obus.
+- **Beruf:** rechts unter dem Obus als Dreieck: oben Diagnose (Laptop, Rot),
+  unten links Datenbus (CAN-Bus mit zwei Datenleitungen, Steuergeräte SG1
+  bis SG4, Cyan), unten rechts Mechanik (Zahnradpaar, gleicher Modul, 12 und
+  8 Zähne, i = 1,5, Cyan). Kette: Laptop → Datenbus → Steuergeräte → Motor
+  und Getriebe.
+- **Roboter:** in der Bahnschleife unten links der Roboterarm (Cyan) und das
+  Wort ROBOTER, je Zeile links Hex, in der Mitte der Buchstabe (Cyan), rechts
+  Binär (`0x52  R  0b0101.0010`).
+- **Gruppen:** Kali als Dreieck (Stock und Klinge, Uhr, Schrittarbeit), Sport
+  in der Mitte als Dreieck (Kettlebell mit Pulslinie, Hindernislauf,
+  Triathlon; Mitte Yoga), Roboter und Beruf. Alle Piktogramme etwa gleich
+  hoch; groß ist nur der Obus als Maßstab.
 - **Farbregel:** Rot markiert je Gruppe das Gerät (Klinge, Kettlebell, Wand,
-  Rad, Matte, Schraubenschlüssel), alles andere ist Cyan oder Weiß. Gefüllte
-  rote Flächen in `#C1121F`, dünne rote Linien (Rad, hinteres Dreieck) in
-  Linienrot `#EE4451`. Die Logo-Regel „Rot = Sport, Cyan = Technik“ gilt in
-  der Plakette nicht; die Legende steht im Styleguide.
-- **Bahn:** eine Freihandkurve vom Logo unten links („Sonne“) zur Figur am
-  Bus; sie führt unter der Kali-Gruppe durch, um die Werkstatt und die
-  Sport-Gruppe herum und links an der Roboter-Gruppe entlang. Der Bus steht nur einmal, groß als
-  Maßstab.
+  Rad, Matte, Laptop der Diagnose; in der Szene der Laptop am Wagen), alles andere ist Cyan
+  oder Weiß. Gefüllte rote Flächen in `#C1121F`, dünne rote Linien (Rad,
+  hinteres Dreieck) in Linienrot `#EE4451`. Die Logo-Regel „Rot = Sport,
+  Cyan = Technik“ gilt in der Plakette nicht; die Legende steht im
+  Styleguide.
+- **Bahn:** eine Freihandkurve vom Logo unten links (Medaille mit der
+  Kleinform) um die Roboter-Gruppe, unter Kali durch, um die Sport-Gruppe
+  herum, an der Beruf-Gruppe vorbei zur Figur am Obus.
 
 Künftige Änderungen am Logo hier eintragen.

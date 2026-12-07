@@ -1,7 +1,6 @@
 ---
 titel: "Testnotiz: Hallo Welt in Python und C++"
 untertitel: "Prüfung der Build-Kette Markdown → LaTeX → PDF"
-datum: 2026-12-07
 tags:
   - test
   - pandoc
@@ -11,7 +10,7 @@ tags:
 
 # Einleitung
 
-**KI:** Claude Opus 5.5, überarbeitet von Claude Fable 5.2 und Claude Opus 5.5, von Jan Unger gepromptet und korrigiert · **Version:** 2026-12-07
+**KI:** Claude Opus 5.5, von Jan Unger gepromptet und korrigiert · **Version:** 2026-12-07
 
 Ein „Hallo Welt“-Programm ist das kleinste vollständige Programm einer Sprache: Es gibt einen Text aus und zeigt dabei, wie Quelltext übersetzt oder interpretiert wird (siehe [[Grundlagen der Programmierung#Algorithmen|Grundlagen der Programmierung]], Abschnitt Algorithmen). In Python schreibt `print()` seine Argumente in den Textstrom `file`, ohne diese Angabe nach `sys.stdout` (Python Software Foundation 2026, Abschn. print). In C++ steuert das Objekt `std::cout` aus `<iostream>` die Ausgabe über den Standardstrom `stdout` von C (cppreference.com o.\ J.).
 

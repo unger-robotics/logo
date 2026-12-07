@@ -101,6 +101,7 @@ Status-Spruch (WhatsApp-Info, spiegelt das Logo Zeile für Zeile):
 | 07.12.2026 | v04: Piktogramme statt Text, ohne LED-Quadrate, Diagonale wieder 32,2°; Sport auf Rot, Technik auf Basis | in jeder Größe erkennbar; steile Diagonale gibt mehr Biss; Farben wieder wie ihre Herkunft |
 | 07.12.2026 | Code nur noch „ROBOTER“: Hex weiß auf Rot, Binär grün und Buchstabe Cyan auf Basis | lesbar statt Dekor; Schreibweise 0x52 und 0b0101.0010 |
 | 07.12.2026 | ROBOTER-Buchstaben im Logo Rot statt Cyan | nach Testansicht entschieden; Kontrast auf Basis 3,0:1, Hex und Binär tragen die Lesbarkeit |
+| 07.12.2026 | Master-SVGs ohne feste `width`/`height`, nur `viewBox` | skalieren mit dem Container; Rendering per `rsvg-convert` unverändert |
 
 Verworfene Farben: Ziegelrot `#A83028`, Slate `#111820`, Off-White
 `#F0EDE7`, Lime `#00FF66`, WhatsApp-Grün `#25D366`, Panel `#101E2B`,

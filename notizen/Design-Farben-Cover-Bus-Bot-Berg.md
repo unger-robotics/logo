@@ -2,7 +2,6 @@
 title: Design-Farben — Cover/Logo „Bus. Roboter. Kraft & Ausdauer. Stock & Klinge.“
 type: referenz
 projekt: cover-bus-bot-berg
-erstellt: 2026-07-28
 geändert: 2026-12-07 (Logo und Plakette v06 mit Obus und Beruf-Gruppe; ausführliche Fassung der Farb-Doku im ersten Git-Commit)
 tags: [design, farben, cover, logo, whatsapp, github]
 quellen:

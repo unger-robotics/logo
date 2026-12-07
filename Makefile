@@ -98,7 +98,13 @@ images/%.pdf: images/%.svg $(FONTCONF)
 # Datei-Argumente ($<, $@) sind gequotet, damit Sonderzeichen nicht umbrechen.
 DEPS = $(STYLE) $(FILTER) $(FILTER_TABLE) $(FILTER_LINKS) $(FILTER_CODE) $(FILTER_TABUMBRUCH) \
 	$(FILTER_MDCODE) $(FILTER_LOESUNG) $(FILTER_QUER) $(FILTER_FEIN) latex/kisymbol.lua \
-	$(THEME) $(PREP) $(DATEFMT) $(TAGS) $(SVGREFS)
+	$(THEME) $(PREP) $(DATEFMT) $(TAGS) $(SVGREFS) $(ASSETS)
+
+# Logo-Kleinform und QR-Code aus dem Style (§15): als Prerequisites, damit eine
+# neue Logo-Version (skripte/export.sh) die Notizen neu baut. Die leere Regel
+# hält sie aus der Musterregel %.pdf: %.md heraus (sonst sucht Make latex/*.md).
+ASSETS = latex/logo-jan-rund-klein.pdf latex/qr-github-unger-robotics.pdf
+$(ASSETS): ;
 
 # Notiz-Pfad aus dem Ziel ableiten ($$(basename $$@).md), nicht aus $$*
 # (BUILD-HINWEISE §10). Nicht $$(@:.pdf=.md) schreiben: Den Doppelpunkt liest

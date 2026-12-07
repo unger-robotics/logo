@@ -1,8 +1,9 @@
 # logo3 — Logo „Bus. Roboter. Kraft & Ausdauer. Stock & Klinge."
 
-Persönliches Logo, Stand v02.3 (28.07.2026). Vier Zeilen für Beruf,
-Robotik, Sport und Kampfkunst, hinter jeder Zeile ein grünes
-LED-Quadrat: jeder Bereich „läuft".
+Persönliches Logo, Stand v04 (07.12.2026): zwei Seiten einer Medaille,
+oben links Sport auf Rot, unten rechts Technik auf Basis. Vier Piktogramme
+für Beruf, Robotik, Sport und Kampfkunst: Bus, Roboterarm, Kettlebell mit
+Pulslinie, Stock und Klinge. Dazu eine eigenständige Plakette.
 
 **Regel:** überall dieselbe Datei — nie neu zuschneiden, nie umfärben,
 keine Dark-Mode-Variante.
@@ -11,9 +12,9 @@ keine Dark-Mode-Variante.
 
 | Ordner       | Inhalt |
 |--------------|--------|
-| `master/`    | Logo-Master: Quadrat 1080×1080 (kreissicher) und Hochformat 1080×1920 |
-| `export/`    | Upload-Kopien der Master (GitHub, Google, Handy, WhatsApp) und runde Logos mit transparentem Hintergrund (1080/512/256 px) |
-| `dokumente/` | Präsentation (4 S.), Styleguide (7 S.), AMR-Farbdesign-Blatt |
+| `master/`    | Logo-Master als SVG: `logo-jan-{quadrat,status,rund}.svg` (Quadrat 1080×1080 kreissicher, Hochformat 1080×1920, Kreisbeschnitt); PNG-Master daraus gerendert; `plakette-jan.svg` |
+| `export/`    | Upload-Kopien der Master (GitHub, Google, Handy, WhatsApp), runde Logos mit transparentem Hintergrund (1080/512/256 px), `plakette-jan.png` |
+| `dokumente/` | Präsentation und Styleguide v04 (v02 als Historie), AMR-Farbdesign-Blatt |
 | `notizen/`   | Farb-Doku mit Entscheidungslog (Quelle der Wahrheit) und weitere Notizen; PDFs baut `make` |
 | `latex/`     | Notiz-Pipeline (pandoc/XeLaTeX), übernommen aus `projekts/rc-servo-roboterarm` |
 
@@ -23,6 +24,7 @@ keine Dark-Mode-Variante.
   `export/` unverändert hochladen.
 - WhatsApp-Status/Story: `export/logo-jan-whatsapp-status.png`.
 - Website, Signatur, Dokumente: `export/logo-jan-rund-*.png`.
+- Druck und beliebige Größen: `master/logo-jan-*.svg`.
 - WhatsApp-Info: „Schrauben. Coden. Stemmen. Laufen. Stock & Klinge.
   Status: grün."
 
@@ -30,12 +32,13 @@ keine Dark-Mode-Variante.
 
 | Was        | Wert |
 |------------|------|
-| Farben     | Basis `#0B131E` · Rot `#C1121F` · Cyan `#00E5FF` · Grün `#00FF00` · Weiß |
-| Hierarchie | BUS 1,00 · ROBOTER 0,48 · KRAFT & AUSDAUER 0,44 · STOCK & KLINGE 0,34 |
-| Fonts      | Oswald Bold/Medium, JetBrains Mono (SIL OFL) |
+| Farben     | Basis `#0B131E` · Rot `#C1121F` · Cyan `#00E5FF` · Grün `#00FF00` (Binärwerte) · Weiß |
+| Aufteilung | Basis auf Rot (Sport, oben links), Cyan auf Basis (Technik, unten rechts), Diagonale 32,2° |
+| Fonts      | JetBrains Mono (Code-Zeilen), Oswald (Plakette), beide SIL OFL |
 
 Details und Begründungen: `notizen/Design-Farben-Cover-Bus-Bot-Berg.md`,
-Konstruktion: `dokumente/logo-jan-styleguide-v02.pdf`.
+Konstruktion: `dokumente/logo-jan-styleguide-v04.pdf`, Überblick:
+`dokumente/logo-jan-preasentation-v04.pdf` (v02-PDFs als Historie).
 
 ## Bauen
 

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" preserveAspectRatio="xMidYMid meet" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace">
+  <!-- Fenster -->
+  <rect x="1" y="1" width="798" height="328" rx="14" fill="#111C2B" stroke="#1D2C40" stroke-width="2"/>
+  <path d="M1,15 a14,14 0 0 1 14,-14 h770 a14,14 0 0 1 14,14 v29 h-798 z" fill="#1D2C40"/>
+  <circle cx="28" cy="23" r="7" fill="#FF3B5C"/>
+  <circle cx="52" cy="23" r="7" fill="#FFD75A"/>
+  <circle cx="76" cy="23" r="7" fill="#00FF66"/>
+  <text x="400" y="29" text-anchor="middle" font-size="16" fill="#8FA3B8" font-family="Helvetica, Arial, sans-serif">Terminal</text>
+
+  <!-- Sitzung -->
+  <g font-size="22" xml:space="preserve">
+    <text x="30" y="92"><tspan fill="#00E5FF">$</tspan><tspan fill="#E6EEF5"> python3 hallo.py</tspan></text>
+    <text x="30" y="128" fill="#00FF66">Hallo Welt!</text>
+    <text x="30" y="184"><tspan fill="#00E5FF">$</tspan><tspan fill="#E6EEF5"> g++ -o hallo hallo.cpp</tspan></text>
+    <text x="30" y="220"><tspan fill="#00E5FF">$</tspan><tspan fill="#E6EEF5"> ./hallo</tspan></text>
+    <text x="30" y="256" fill="#00FF66">Hallo Welt!</text>
+    <text x="30" y="300"><tspan fill="#00E5FF">$</tspan><tspan fill="#E6EEF5"> </tspan><tspan fill="#FF8A3D">▌</tspan></text>
+  </g>
+</svg>

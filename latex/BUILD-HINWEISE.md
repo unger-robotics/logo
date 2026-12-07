@@ -46,6 +46,7 @@ und, wo möglich, **Prüfen**.
 | 15 | Logo und QR-Code beim Druck             | Druck                    | Style                                          |
 | 16 | Seitenumbruch vor Tabellen              | Layout                   | `tabellenumbruch.lua`, Style                   |
 | 17 | `%` oder `#` in einer Web-URL           | Abbruch                  | `linkfussnoten.lua`                            |
+| 18 | KI-Zeile mit Symbol                     | Regel                    | `kisymbol.lua`, `callouts.lua`, Style          |
 
 „Stiller Fehler“ heißt: kein Abbruch, keine Warnung, der Fehler zeigt sich nur
 im PDF.
@@ -150,9 +151,10 @@ Das Paket kommt nach pandocs `amsmath`/`amssymb`; Meldungen „redefined“ im L
 sind harmlos.
 
 **Checkboxen (Style):** pandoc setzt `- [ ]` und `- [x]` als `\square` und
-`\boxtimes`. Der Style ersetzt beide durch DejaVu-Glyphen: ☐ für offen, ☐ mit
-rotem ✓ für erledigt (`amrcheckred`, per `\ooalign` überlagert). Drei Teile sind
-nötig:
+`\boxtimes`. Der Style ersetzt beide durch DejaVu-Glyphen: ☐ für offen, für
+erledigt nur ein ✓ in `amrwarm` `#C1121F` (Rot aus dem Logo), ohne Kästchen. Ein unsichtbares Kästchen
+(`\phantom`, per `\ooalign` unterlegt) hält die Breite, der Text beider
+Zustände steht in einer Flucht. Drei Teile sind nötig:
 
 - `\AtBeginDocument`: Erst nach `unicode-math`/`amssymb` sind die Symbole definiert.
 - `\ifdefined`: Dokumente ohne Checkboxen bleiben unberührt.
@@ -164,10 +166,13 @@ nötig:
 hellen Grund abgedunkelt. Die gedämpften Akzente sind Absicht und nicht zu
 „korrigieren“. Neue Farben nur aus dieser Palette ableiten.
 
-Ausnahmen:
+Ausnahme:
 
-- `amrcheckred` `#FF3B5C`: kräftig, nur für den Checkbox-Haken (§5).
-- `amrwarm` `#C1121F`: Tag-Chips und Code-Kommentare (§8).
+- `amrwarm` `#C1121F` (Rot aus dem Logo): Tag-Chips, Code-Kommentare (§8)
+  und der Haken erledigter Aufgaben (§5).
+
+Die frühere Sonderfarbe `amrcheckred` `#FF3B5C` gibt es seit 07.12.2026
+nicht mehr.
 
 Werte und Herkunft stehen bei den `\definecolor`-Zeilen im Style.
 
@@ -198,9 +203,9 @@ pdftotext -layout docs/<ordner>/<notiz>.pdf - | grep "qty\|textbackslash"   # mu
 
 ## 8. Warmer Akzent `amrwarm` und Token-Fallbacks
 
-**Regel (Style):** `amrwarm` färbt nur Tag-Chips (ohne Hintergrund) und
-Code-Kommentare. Die Trennlinie unter dem Titel ist `amrcyan`. Nicht mit `amrred`
-(kritisch) oder `amrcheckred` (Haken) zusammenlegen.
+**Regel (Style):** `amrwarm` färbt nur Tag-Chips (ohne Hintergrund),
+Code-Kommentare und den Haken erledigter Aufgaben. Die Trennlinie unter dem
+Titel ist `amrcyan`. Nicht mit `amrred` (kritisch) zusammenlegen.
 
 **Symptom ohne Fallback:** Abbruch bei Dokumenten ohne Code oder nur mit
 ```` ```markdown ````-Blöcken (`\CommentTok` bzw. `Shaded` undefiniert).
@@ -468,26 +473,42 @@ unten oft mehr. Mit $1\,\mathrm{pt} = \tfrac{25{,}4}{72}\,\mathrm{mm} \approx
 2{,}8\,\mathrm{mm}$ außerhalb des Druckbereichs; die QR-Module begannen schon
 bei $4{,}6\,\mathrm{mm}$.
 
-**Fix (Style):** `\AmrBrandRand` $= 18\,\mathrm{pt} \approx 6{,}35\,\mathrm{mm}$,
-`\AmrLogoBreite` = `\AmrQRBreite` $= 56\,\mathrm{pt}$. Nicht wieder näher an den
-Rand rücken. Der Satzspiegel beginnt bei $30\,\mathrm{mm}$ (`geometry:margin=3cm`),
-Seite 1 hat keine Fußzeile; Logo und QR-Code enden bei
-$18 + 56 = 74\,\mathrm{pt} \approx 26\,\mathrm{mm}$ und berühren den Text nicht.
+**Fix (Style):** `\AmrBrandRand` $= 18\,\mathrm{pt} \approx 6{,}35\,\mathrm{mm}$
+für den QR-Code. Nicht wieder näher an den Rand rücken. Der Satzspiegel beginnt
+bei $30\,\mathrm{mm}$ (`geometry:margin=3cm`), Seite 1 hat keine Fußzeile; der
+QR-Code endet bei $18 + 36 = 54\,\mathrm{pt} \approx 19\,\mathrm{mm}$ und
+berührt den Text nicht.
 
-Der QR-Code hat 29 × 29 Module mit je 20 px im 740-px-Bild, die Ruhezone von
-4 Modulen steckt im Bild selbst. Daraus folgen
+**QR-Code:** `\AmrQRBreite` $= 36\,\mathrm{pt} \approx 12{,}7\,\mathrm{mm}$
+(vorher 56, dann 42 pt). Er hat 29 × 29 Module mit je 20 px im 740-px-Bild, die
+Ruhezone von 4 Modulen steckt im Bild selbst. Daraus folgen
 
 $$
-m = 56\,\mathrm{pt} \cdot \frac{20\,\mathrm{px}}{740\,\mathrm{px}}
-\approx 1{,}51\,\mathrm{pt} \approx 0{,}53\,\mathrm{mm},
+m = 36\,\mathrm{pt} \cdot \frac{20\,\mathrm{px}}{740\,\mathrm{px}}
+\approx 0{,}97\,\mathrm{pt} \approx 0{,}34\,\mathrm{mm},
 \qquad
-18\,\mathrm{pt} + 4\,m \approx 24{,}1\,\mathrm{pt} \approx 8{,}5\,\mathrm{mm}.
+18\,\mathrm{pt} + 4\,m \approx 21{,}9\,\mathrm{pt} \approx 7{,}7\,\mathrm{mm}.
 $$
 
-Die Module beginnen also $8{,}5\,\mathrm{mm}$ vom Rand, der Code selbst ist
-$29\,m \approx 15{,}5\,\mathrm{mm}$ breit.
+Die Module beginnen also $7{,}7\,\mathrm{mm}$ vom Rand, der Code selbst ist
+$29\,m \approx 10{,}0\,\mathrm{mm}$ breit. Das ist die untere Grenze: Der Code
+bleibt lesbar, solange Druck und Kamera zusammen weniger als etwa ein halbes
+Modul verwischen, hier $0{,}17\,\mathrm{mm}$ (Simulation mit zxing, kein
+Druckversuch). Schwarz lassen: Ein grauer Code wird auf Laserdruckern
+gerastert und scannt schlechter. Scannt ein Ausdruck nicht, `\AmrQRBreite` auf
+$42\,\mathrm{pt}$ setzen.
 
-**Prüfen:** Seite 1 mit 300 dpi rendern (A4 = 2481 × 3508 px) und einen
+**Logo:** Es steht nicht mehr in der Ecke, sondern hängt links vor der ersten
+Titelzeile (`\AmrTitelLogo` im Titel-Block), `\AmrLogoBreite`
+$= 30\,\mathrm{pt} \approx 10{,}6\,\mathrm{mm}$ (vorher 56, dann 42 pt),
+`\AmrLogoAbstand` $= 9\,\mathrm{pt}$ zum Titel. Seine linke Kante liegt
+$16\,\mathrm{mm}$ vom Papierrand, der Druckbereich ist kein Thema mehr. In
+dieser Größe ist es ein Signet wie das KI-Symbol vor seiner Zeile. Seit Logo
+v04 zeigt es Piktogramme statt Text; alle vier bleiben in dieser Größe
+unterscheidbar. Größer: `\AmrLogoBreite` auf $42\,\mathrm{pt}$ setzen.
+
+**Prüfen:** Seite 1 in tatsächlicher Größe drucken, den QR-Code mit dem Handy
+scannen. Dazu Seite 1 mit 300 dpi rendern (A4 = 2481 × 3508 px) und einen
 5-mm-Rahmen einzeichnen, $5\,\mathrm{mm} \cdot \tfrac{300}{25{,}4\,\mathrm{mm}}
 \approx 59\,\mathrm{px}$. Logo und QR-Code müssen ganz innerhalb liegen:
 
@@ -583,3 +604,33 @@ qpdf --json=2 --json-key=qpdf <notiz>.pdf | grep -o '"/URI": "[^"]*%[^"]*"'
 
 Die Links enthalten `%C3%BC` usw. wie in der Notiz.
 
+## 18. KI-Zeile mit Symbol (`kisymbol.lua`, `\kisymbol`)
+
+**Regel:** Die Kopfzeile steht einmal direkt unter der H1:
+
+```markdown
+**KI:** Claude Opus 5.5, überarbeitet von Claude Fable 5.2, von Jan Unger gepromptet und korrigiert · **Version:** 2026-11-27
+```
+
+Nach dem Modell folgen zwei Zusätze, jeder nur, wenn er zutrifft:
+„überarbeitet von <Modell>“ und „von Jan Unger gepromptet und korrigiert“.
+Ohne beide lautet die Zeile `**KI:** Claude Opus 5.5 · **Version:** 2026-11-27`.
+
+**Umsetzung:** `kisymbol.lua` steht nicht im Makefile; `callouts.lua` lädt es
+in seinen letzten Zeilen mit. Nach einer Änderung an `kisymbol.lua` deshalb
+`make -B`, das Makefile kennt die Datei nicht als Abhängigkeit. Der Filter
+macht aus dem Absatz, der mit dem fetten `KI:` beginnt, eine `\kizeile{…}` aus
+dem Style: die Zeile eine Stufe kleiner (`\small`), davor statt „KI:“ das
+Symbol `\kisymbol`, ein dunkler Kreis (`amrdark`) mit weißem „KI“ in Oswald.
+Die frühere Schreibweise `**KI-Nutzung:**` wird genauso gesetzt, alte Notizen
+müssen nicht geändert werden. In Obsidian bleibt „KI:“ als Text stehen. Die
+Zeile entsteht nur, wenn `**KI:**` das erste Element des Absatzes ist und der
+Doppelpunkt innerhalb der Sternchen steht. Größe von Symbol und Zeile: im
+Style bei `\kisymbol` und `\kizeile`.
+
+**Prüfen:**
+
+```bash
+pdftotext -layout <notiz>.pdf - | grep -n 'KI-Nutzung\|KI:'   # muss leer bleiben
+pdftotext -layout <notiz>.pdf - | grep -n '^ *KI '             # die Kopfzeile
+```

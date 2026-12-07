@@ -20,8 +20,13 @@ aussieht, steht in der Root-`CLAUDE.md` unter „Quellenregel“.
 Dazu die Kopfzeile, einmal direkt unter der H1:
 
 ```markdown
-**KI-Nutzung:** Claude Fable 5.2 · **Version:** 2026-11-26
+**KI:** Claude Opus 5.5, überarbeitet von Claude Fable 5.2, von Jan Unger gepromptet und korrigiert · **Version:** 2026-11-27
 ```
+
+Im PDF wird aus `**KI:**` das KI-Symbol (`latex/kisymbol.lua`). Nach dem Modell
+stehen zwei Zusätze, jeder nur, wenn er zutrifft: „überarbeitet von <Modell>“
+und „von Jan Unger gepromptet und korrigiert“. Ohne beide:
+`**KI:** Claude Opus 5.5 · **Version:** 2026-11-27`.
 
 Was die KI ohne Quelle ergänzt, trägt im Text die Marke `[KI-Ergänzung]`. So
 bleibt sichtbar, was aus einer Quelle stammt und was von der KI.

@@ -24,7 +24,7 @@
 \definecolor{amrgreen}{HTML}{0B8A3E}  % green abgedunkelt -> Positiv/Praxis
 \definecolor{amrorange}{HTML}{C25E0F} % orange abgedunkelt -> Warnung/Esoterik
 \definecolor{amrred}{HTML}{C21E3C}    % red abgedunkelt -> kritisch
-\definecolor{amrwarm}{HTML}{C1121F}   % warmer Akzent -> Tags, Code-Kommentare
+\definecolor{amrwarm}{HTML}{C1121F}   % Logo-Rot -> Tags, Code-Kommentare, Haken erledigter Aufgaben
 \definecolor{amrtxt}{HTML}{1A2430}    % Fließtext
 \definecolor{amrmut}{HTML}{5C6E82}    % Sekundär/Metadaten
 \color{amrtxt}
@@ -126,20 +126,18 @@
 
 % ---------- Task-List-Checkboxen (pandoc: „- [ ]" / „- [x]") ----------
 % pandoc rendert sie als Mathe-Symbole \square / \boxtimes (im Mathe-Font, wirkt
-% fremd). Wir zeichnen beide als echte Vektor-Glyphen aus DejaVu Sans: leeres
-% Kästchen ☐ (U+2610) für offen; für erledigt ein SCHWARZES Kästchen ☐ mit einem
-% ROTEN Häkchen ✓ (U+2713) zentriert darüber (via \ooalign — zwei getrennt
-% einfärbbare Glyphen; das Einzelglyph ☑/U+2611 ginge nur einfarbig). Das Rot ist
-% das vivide AMR-Dashboard-Rot #FF3B5C (aus AMR-Dashboard-Farbdesign), NICHT das
-% für hellen Grund abgedunkelte amrred (#C21E3C, bleibt „kritisch" vorbehalten).
-% Ersetzt das X-Kästchen ☒. \AtBeginDocument: erst nach unicode-math/amssymb;
-% \ifdefined schützt Dokumente ohne Checkboxen; \mbox schaltet aus dem Mathemodus.
-\definecolor{amrcheckred}{HTML}{FF3B5C}   % Haken-Rot aus AMR-Dashboard-Farbdesign
+% fremd). Wir setzen beide als Vektor-Glyphen aus DejaVu Sans: offen ein leeres
+% Kästchen ☐ (U+2610), erledigt nur ein Häkchen ✓ (U+2713) in amrwarm #C1121F
+% (Logo-Rot), ohne Kästchen (seit 07.12.2026; vorher Kästchen mit Haken in #FF3B5C). Das
+% unsichtbare Kästchen (\phantom) hält die Breite, damit der Text hinter
+% offenen und erledigten Punkten in einer Flucht steht.
+% \AtBeginDocument: erst nach unicode-math/amssymb; \ifdefined schützt
+% Dokumente ohne Checkboxen; \mbox schaltet aus dem Mathemodus.
 \AtBeginDocument{%
   \ifdefined\square\def\square{\mbox{\dvsansfb\symbol{"2610}}}\fi
   \ifdefined\boxtimes\def\boxtimes{\mbox{\ooalign{%
-    \hfil{\dvsansfb\symbol{"2610}}\hfil\cr
-    \hfil\raisebox{0.15ex}{\dvsansfb\color{amrcheckred}\symbol{"2713}}\hfil\cr}}}\fi}
+    \hfil\phantom{\dvsansfb\symbol{"2610}}\hfil\cr
+    \hfil{\dvsansfb\color{amrwarm}\symbol{"2713}}\hfil\cr}}}\fi}
 
 % ---------- Grundsatz: Zeilenabstand & Absätze ----------
 \usepackage{setspace}
@@ -404,7 +402,25 @@
 \makeatother
 \fancyfoot[C]{{\oswald\small\color{amrmut}\thepage}}
 
+% ---------- Inhaltsverzeichnis: kompakt ----------
+% Die Standardklasse setzt 1em Abstand vor jeden Abschnittseintrag, dazu kämen
+% Zeilenabstand 1,3 und \parskip des Fließtexts. Im Verzeichnis gelten
+% Zeilenabstand 1,0, kein \parskip und 0,3em vor Abschnittseinträgen.
+% \patchcmd ändert nur, wenn die Klasse den Abstand so setzt (article);
+% sonst bleibt deren Verzeichnis unverändert.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\l@section}{\addvspace{1.0em \@plus\p@}}{\addvspace{0.3em}}{}{}
+\makeatother
+\AtBeginDocument{%
+  \let\AmrVerzeichnisAlt\tableofcontents
+  \renewcommand{\tableofcontents}{{\setstretch{1.0}\setlength{\parskip}{0pt}%
+    \AmrVerzeichnisAlt}}}
+
 % ---------- Titel ----------
+% Kompakter Kopf (seit 07.12.2026): Titel 23pt statt 26pt, Untertitel \large,
+% Trennlinie 2pt statt 3pt als \hrule (ohne eigene Zeilenhöhe), engere
+% Abstände. Die Zeile „Autor · Datum“ entfällt, wenn beides fehlt.
 % Optionales Titelbild: \AmrTitleImage per Dokument setzen (\def in
 % header-includes). Leer => keine Abbildung (andere Dokumente unberührt).
 \usepackage{graphicx}
@@ -422,48 +438,92 @@
 \makeatletter
 \newcommand{\amrtagline}{\@for\amr@tag:=\AmrTags\do{\amrtagchip{\amr@tag}}}
 \makeatother
+% Lage des Kopfs auf Seite 1: \AmrKopfOben ist der Abstand von der Papierkante
+% bis zum Beginn des Titelblocks, unabhängig vom Seitenrand (die Rechnung in
+% \maketitle zieht den Rand ab). Bei 14pt liegen die Versalien der ersten
+% Titelzeile 30..48pt unter der Papierkante. Bis 07.12.2026 begann der Kopf am
+% Satzspiegel (30 mm).
+% \AmrTitelLogo hängt das Rund-Logo links vor die erste Titelzeile, so wie das
+% KI-Symbol vor seiner Zeile steht: Breite \AmrLogoBreite, Abstand
+% \AmrLogoAbstand zum Titel, senkrecht mittig zu den Versalien (\fontcharht
+% misst das „H“ der Titelschrift). Höhe und Tiefe sind auf 0pt gesetzt, die
+% Zeilenabstände des Kopfs ändern sich dadurch nicht. Der Titel selbst bleibt
+% bündig mit dem Fließtext.
+\newcommand{\AmrTitelLogo}{\llap{\raisebox
+  {\dimexpr(\fontcharht\font`H-\AmrLogoBreite)/2\relax}[0pt][0pt]
+  {\includegraphics[width=\AmrLogoBreite]{\AmrPath logo-jan-rund-512.png}}%
+  \hspace{\AmrLogoAbstand}}}
+\newlength{\AmrKopfOben}\setlength{\AmrKopfOben}{14pt}
 \makeatletter
 \renewcommand{\maketitle}{%
   \thispagestyle{empty}%
+  \vspace*{\dimexpr\AmrKopfOben-1in-\voffset-\topmargin-\headheight-\headsep\relax}%
   \begin{flushleft}
-  {\oswald\bfseries\fontsize{26}{30}\selectfont\color{amrdark}\@title\par}
+  {\oswald\bfseries\fontsize{23}{26}\selectfont\color{amrdark}%
+   \leavevmode\AmrTitelLogo\@title\par}
   \ifx\amrsubtitle\empty\else
-    {\vspace{4pt}\oswald\Large\color{amrmut}\amrsubtitle\par}\fi
+    {\vspace{-1pt}\oswald\large\color{amrmut}\amrsubtitle\par}\fi
   \ifx\AmrTags\empty\else
-    {\vspace{7pt}\raggedright\amrtagline\par}\fi
-  \vspace{8pt}{\color{amrcyan}\rule{\linewidth}{3pt}}\par
-  {\oswald\large\color{amrmut}%
-    \ifx\@author\@empty\@date\else\@author\ \textperiodcentered\ \@date\fi\par}
+    {\vspace{1pt}\raggedright\amrtagline\par}\fi
+  \vspace{3pt}{\color{amrcyan}\hrule height 2pt}\par
+  \ifx\@author\@empty
+    \ifx\@date\@empty\else{\vspace{3pt}\oswald\normalsize\color{amrmut}\@date\par}\fi
+  \else
+    {\vspace{3pt}\oswald\normalsize\color{amrmut}\@author
+      \ifx\@date\@empty\else\ \textperiodcentered\ \@date\fi\par}%
+  \fi
   \end{flushleft}
   \ifx\AmrTitleImage\empty\else
-    \vspace{1.6em}%
+    \vspace{1em}%
     \begin{center}\includegraphics[width=\linewidth]{\AmrTitleImage}\end{center}%
   \fi
-  \vspace{1.5em}}
+  \vspace{0.6em}}
 \makeatother
 
-% ---------- Ecken-Branding Seite 1: Rund-Logo + GitHub-QR ----------
-% Logo oben links, QR-Code unten rechts, je \AmrBrandRand vom Papierrand — nur
-% auf Seite 1 (Stern-Variante von \AddToShipoutPictureFG). Bilder aus \AmrPath.
-% QR ohne sichtbare URL, aber klickbar (https://github.com/unger-robotics);
-% die Scan-Ruhezone (4 Module) steckt als weisser Rand im QR-Bild selbst. Fallback:
-% baut ein eigenständiges Dokument ohne hyperref, wird \href zum reinen Bild.
+% ---------- KI-Kennzeichnung: Kopfzeile mit Symbol ----------
+% \kisymbol setzt einen dunklen Kreis mit „KI“ (Vorbild: images/KI-symbol.png).
+% \kizeile{...} setzt die ganze Kopfzeile eine Stufe kleiner (\small) mit dem
+% Symbol davor. kisymbol.lua erzeugt sie aus dem Absatz
+% „**KI:** Modell, … · **Version:** Datum“ (§18). TikZ ist über tcolorbox
+% (skins) schon geladen. baseline=(ki.base): „KI“ steht auf der Grundlinie
+% der Zeile, der Kreis ragt gleich weit nach oben und unten.
+% Kein Seitenumbruch in der Zeile (\interlinepenalty) und keiner dahinter
+% (\nobreak): Sonst bliebe sie mit der Überschrift allein am Seitenende stehen
+% oder risse mittendrin ab.
+% Größe: Schrift im Kreis \scriptsize, Rand 1pt (bis 07.12.2026 \footnotesize
+% und 1.2pt, Zeile in Normalgröße).
+\newcommand{\kisymbol}{%
+  \tikz[baseline=(ki.base)]\node[circle, fill=amrdark, text=white,
+    inner sep=1pt, font=\oswald\bfseries\scriptsize] (ki) {KI};}
+\newcommand{\kizeile}[1]{{\small\interlinepenalty=10000 \kisymbol{} #1\par}\nobreak}
+
+% ---------- Branding Seite 1: Rund-Logo am Titel, GitHub-QR in der Ecke ----------
+% Logo (§15): hängt links vor der ersten Titelzeile (\AmrTitelLogo beim Titel),
+% 30pt = 10,6 mm breit, etwa das 1,6-fache der Versalhöhe des Titels; so groß
+% ist auch das KI-Symbol im Verhältnis zu seiner Zeile. Seit Logo v04 zeigt es
+% Piktogramme, die in dieser Größe erkennbar bleiben. Bis 07.12.2026 stand es
+% mit 56pt, dann % 42pt in der Ecke oben links.
+% QR-Code unten rechts, \AmrBrandRand vom Papierrand, nur auf Seite 1
+% (Stern-Variante von \AddToShipoutPictureFG). Ohne sichtbare URL, aber
+% klickbar (https://github.com/unger-robotics); die Scan-Ruhezone (4 Module)
+% steckt als weisser Rand im QR-Bild selbst. Fallback: baut ein eigenständiges
+% Dokument ohne hyperref, wird \href zum reinen Bild.
 % Druck in tatsächlicher Größe: Drucker lassen am Rand 3–5 mm (Tintenstrahl
-% unten auch mehr) unbedruckt. Bei 8pt (2,8 mm) wurde der Logokreis gekappt und
-% die äußere QR-Modulreihe abgeschnitten. 18pt = 6,35 mm liegt innerhalb des
-% Druckbereichs; die QR-Module beginnen damit 8,5 mm vom Rand. QR 56pt breit:
-% 29 Module à 0,53 mm (vorher 46pt, 0,44 mm). Kollidiert nicht mit dem Satz:
-% Satzspiegel ab 30 mm (geometry:margin=3cm), Seite 1 ohne Fußzeile.
+% unten auch mehr) unbedruckt; 18pt = 6,35 mm liegt innerhalb des Druckbereichs.
+% Größe (§15): 36pt = 12,7 mm, 29 Module à 0,34 mm, der Code selbst 10,0 mm
+% breit. Das ist die untere Grenze für den Druck; schwarz lassen, ein grauer
+% QR-Code wird auf Laserdruckern gerastert und scannt schlechter. Vorher 56pt
+% (0,53 mm), dann 42pt (0,40 mm).
+% Kollidiert nicht mit dem Satz: Satzspiegel ab 30 mm (geometry:margin=3cm),
+% Seite 1 ohne Fußzeile.
 \usepackage{eso-pic}
 \newcommand{\AmrBrandURL}{https://github.com/unger-robotics}
 \newcommand{\AmrBrandRand}{18pt}
-\newcommand{\AmrLogoBreite}{56pt}
-\newcommand{\AmrQRBreite}{56pt}
+\newcommand{\AmrLogoBreite}{30pt}
+\newcommand{\AmrLogoAbstand}{9pt}
+\newcommand{\AmrQRBreite}{36pt}
 \AtBeginDocument{\providecommand{\href}[2]{#2}}
 \AddToShipoutPictureFG*{%
-  \put(\LenToUnit{\AmrBrandRand},%
-       \LenToUnit{\dimexpr\paperheight-\AmrBrandRand-\AmrLogoBreite\relax}){%
-    \includegraphics[width=\AmrLogoBreite]{\AmrPath logo-jan-rund-512.png}}%
   \put(\LenToUnit{\dimexpr\paperwidth-\AmrBrandRand-\AmrQRBreite\relax},%
        \LenToUnit{\AmrBrandRand}){%
     \href{\AmrBrandURL}{\includegraphics[width=\AmrQRBreite]{\AmrPath qr-github-unger-robotics.png}}}%

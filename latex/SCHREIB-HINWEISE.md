@@ -20,13 +20,16 @@ aussieht, steht in der Root-`CLAUDE.md` unter „Quellenregel“.
 Dazu die Kopfzeile, einmal direkt unter der H1:
 
 ```markdown
-**KI:** Claude Opus 5.5, überarbeitet von Claude Fable 5.2, von Jan Unger gepromptet und korrigiert · **Version:** 2026-11-27
+**KI:** Claude Opus 5.5, von Jan Unger gepromptet und korrigiert · **Version:** 2026-11-27
 ```
 
-Im PDF steht die Zeile im Titelblock unter dem Datum, `**KI:**` wird zum KI-Symbol (`latex/kisymbol.lua`, BUILD-HINWEISE §18). Nach dem Modell
-stehen zwei Zusätze, jeder nur, wenn er zutrifft: „überarbeitet von <Modell>“
-und „von Jan Unger gepromptet und korrigiert“. Ohne beide:
-`**KI:** Claude Opus 5.5 · **Version:** 2026-11-27`.
+Im PDF steht die Zeile im Titelblock unter den Tags, `**KI:**` wird zum
+KI-Symbol (`latex/kisymbol.lua`, BUILD-HINWEISE §18). Genannt wird nur das
+zuletzt beteiligte Modell, keine Liste früherer Fassungen. Der Zusatz „von Jan
+Unger gepromptet und korrigiert“ steht nur, wenn er zutrifft; ohne ihn:
+`**KI:** Claude Opus 5.5 · **Version:** 2026-11-27`. Die Version ist das Datum
+der Notiz: kein `datum:` oder `erstellt:` im YAML-Kopf, sonst steht im
+Titelblock ein zweites Datum.
 
 Was die KI ohne Quelle ergänzt, trägt im Text die Marke `[KI-Ergänzung]`. So
 bleibt sichtbar, was aus einer Quelle stammt und was von der KI.

@@ -661,12 +661,15 @@ Die Links enthalten `%C3%BC` usw. wie in der Notiz.
 **Regel:** Die Kopfzeile steht in der Notiz einmal direkt unter der H1:
 
 ```markdown
-**KI:** Claude Opus 5.5, überarbeitet von Claude Fable 5.2, von Jan Unger gepromptet und korrigiert · **Version:** 2026-11-27
+**KI:** Claude Opus 5.5, von Jan Unger gepromptet und korrigiert · **Version:** 2026-11-27
 ```
 
-Nach dem Modell folgen zwei Zusätze, jeder nur, wenn er zutrifft:
-„überarbeitet von <Modell>“ und „von Jan Unger gepromptet und korrigiert“.
-Ohne beide lautet die Zeile `**KI:** Claude Opus 5.5 · **Version:** 2026-11-27`.
+Genannt wird nur das zuletzt beteiligte Modell (seit 07.12.2026, vorher mit
+„überarbeitet von <Modell>“). Der Zusatz „von Jan Unger gepromptet und
+korrigiert“ steht nur, wenn er zutrifft; ohne ihn lautet die Zeile
+`**KI:** Claude Opus 5.5 · **Version:** 2026-11-27`. Die Version ersetzt das
+Datum: Ohne `datum:`/`erstellt:` im YAML-Kopf ist `\@date` nur die KI-Zeile,
+und der Titelblock hat keine eigene Datumszeile.
 
 **Umsetzung (seit 07.12.2026):** Die Zeile steht im PDF nicht mehr im Text,
 sondern im Titelblock unter dem Datum. `kisymbol.lua` nimmt den Absatz heraus,

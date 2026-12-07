@@ -23,7 +23,7 @@ Dazu die Kopfzeile, einmal direkt unter der H1:
 **KI:** Claude Opus 5.5, überarbeitet von Claude Fable 5.2, von Jan Unger gepromptet und korrigiert · **Version:** 2026-11-27
 ```
 
-Im PDF wird aus `**KI:**` das KI-Symbol (`latex/kisymbol.lua`). Nach dem Modell
+Im PDF steht die Zeile im Titelblock unter dem Datum, `**KI:**` wird zum KI-Symbol (`latex/kisymbol.lua`, BUILD-HINWEISE §18). Nach dem Modell
 stehen zwei Zusätze, jeder nur, wenn er zutrifft: „überarbeitet von <Modell>“
 und „von Jan Unger gepromptet und korrigiert“. Ohne beide:
 `**KI:** Claude Opus 5.5 · **Version:** 2026-11-27`.

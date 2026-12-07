@@ -41,5 +41,7 @@ end
 
 -- KI-Kopfzeile (BUILD-HINWEISE §18): kisymbol.lua liegt neben diesem Filter und
 -- wird hier mitgeladen, damit das Makefile keinen eigenen Eintrag braucht.
+-- Seit 07.12.2026 arbeitet es auf dem ganzen Dokument (Zeile in den Titelblock);
+-- pandoc ruft Pandoc nach BlockQuote auf.
 local ki = dofile(pandoc.path.join({ pandoc.path.directory(PANDOC_SCRIPT_FILE), "kisymbol.lua" }))
-Para = ki[1].Para
+Pandoc = ki[1].Pandoc

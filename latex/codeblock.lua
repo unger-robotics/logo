@@ -8,9 +8,11 @@
 --   * kurze Blöcke (bis LANG Zeilen): ganz zusammenhalten
 --   * lange Blöcke: dürfen umbrechen; zusammen bleiben Überschrift, Einleitung
 --     und die ersten KOPF Zeilen
--- Die Zeilenzahl ist eine Schätzung (umbrochene lange Zeilen zählen mehrfach),
--- \baselineskip des Fließtexts ist etwas größer als die Codezeile: Der Filter
--- verlangt also eher zu viel Platz als zu wenig.
+-- Die Zeilenzahl ist eine Schätzung (umbrochene lange Zeilen zählen mehrfach).
+-- Codezeilen zählen in \AmrCodeZeile (Zeilenabstand des Codes, Style), der Rest
+-- in \baselineskip des Fließtexts. Bis 07.12.2026 zählte auch der Code in
+-- \baselineskip; der Filter verlangte so rund 20 % zu viel Platz, und vor
+-- kurzen Blöcken blieb bis zu einer halben Seite leer.
 -- Läuft vor mdcode.lua, das ```markdown-Blöcke in RawBlocks umwandelt.
 
 if not FORMAT:match("latex") then return {} end
@@ -46,7 +48,8 @@ function Pandoc(doc)
       neu:insert(b)
     else
       local n = codezeilen(b.text)
-      local bedarf = ((n > LANG) and KOPF or n) + RAHMEN
+      local zeilen = (n > LANG) and KOPF or n
+      local bedarf = RAHMEN
       -- rückwärts: höchstens ein Einleitungsabsatz direkt davor, dann Überschriften
       local mit = pandoc.List()
       while #neu > 0 do
@@ -61,8 +64,9 @@ function Pandoc(doc)
         end
         mit:insert(1, neu:remove())
       end
-      neu:insert(pandoc.RawBlock("latex",
-        string.format("\\AmrBrauchtPlatz{%.1f\\baselineskip}", bedarf)))
+      neu:insert(pandoc.RawBlock("latex", string.format(
+        "\\AmrBrauchtPlatz{\\dimexpr%d\\AmrCodeZeile+%.1f\\baselineskip\\relax}",
+        zeilen, bedarf)))
       neu:extend(mit)
       neu:insert(b)
     end

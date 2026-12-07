@@ -36,7 +36,7 @@ und, wo möglich, **Prüfen**.
 | 5  | Mathe-Schrift, Checkboxen               | Erklärung                | Style                                          |
 | 6  | Farbpalette                             | Regel                    | Style                                          |
 | 7  | Callout schluckt seinen Inhalt          | stiller Fehler           | Markdown                                       |
-| 8  | Warmer Akzent, Token-Fallbacks          | Abbruch ohne Fallback    | Style, `mdcode.lua`                            |
+| 8  | Code-Farben, Token-Fallbacks            | Abbruch ohne Fallback    | Style, `amr-code.theme`, `mdcode.lua`          |
 | 9  | `siunitx.sty` fehlt                     | Abbruch                  | TeX Live                                       |
 | 10 | SVG-Grafiken                            | Abbruch / falscher Satz  | Makefile, `querformat.lua`, `svgrefs.py`       |
 | 11 | Zeichen aus Formeln fallen aus          | Warnung                  | Markdown                                       |
@@ -46,7 +46,8 @@ und, wo möglich, **Prüfen**.
 | 15 | Logo und QR-Code beim Druck             | Druck                    | Style                                          |
 | 16 | Seitenumbruch vor Tabellen              | Layout                   | `tabellenumbruch.lua`, Style                   |
 | 17 | `%` oder `#` in einer Web-URL           | Abbruch                  | `linkfussnoten.lua`                            |
-| 18 | KI-Zeile mit Symbol                     | Regel                    | `kisymbol.lua`, `callouts.lua`, Style          |
+| 18 | KI-Zeile im Titelblock                  | Regel                    | `kisymbol.lua`, `callouts.lua`, Style          |
+| 19 | Satz-Feinheiten (Titel, Formel, Literatur, Inline-Code, Kasten) | Layout | `feinsatz.lua`, Style                  |
 
 „Stiller Fehler“ heißt: kein Abbruch, keine Warnung, der Fehler zeigt sich nur
 im PDF.
@@ -58,7 +59,10 @@ Eine eigene Testnotiz gibt es in diesem Projekt nicht. Geprüft wird an
 Quellenverzeichnis und sechs SVG-Grafiken als Querformatseiten. Nicht abgedeckt
 sind SVG-Grafiken im Text (`{width=70%}`, §10, §14) und `<details>`-Lösungen
 (§12); sie kommen in keiner Notiz vor. Nach jeder Änderung erst alle Notizen,
-dann die Plan-Notiz prüfen:
+dann die Plan-Notiz prüfen. Im Design-Ordner `logo3` gibt es die Testnotiz
+`notizen/testnotiz.md`; sie deckt zusätzlich Grafiken im Text (`{.hoch}`), einen
+`::: quer`-Block (§10), Gefahr-Kasten, KI-Zeile (§18) und Literaturverzeichnis
+(§19) ab. Dort `N=notizen/testnotiz` setzen.
 
 ```bash
 make -B > build.log 2>&1
@@ -152,7 +156,7 @@ sind harmlos.
 
 **Checkboxen (Style):** pandoc setzt `- [ ]` und `- [x]` als `\square` und
 `\boxtimes`. Der Style ersetzt beide durch DejaVu-Glyphen: ☐ für offen, für
-erledigt nur ein ✓ in `amrwarm` `#C1121F` (Rot aus dem Logo), ohne Kästchen. Ein unsichtbares Kästchen
+erledigt nur ein ✓ in `amrgreen` `#0B8A3E` (erledigt = positiv, seit 07.12.2026; vorher Rot), ohne Kästchen. Ein unsichtbares Kästchen
 (`\phantom`, per `\ooalign` unterlegt) hält die Breite, der Text beider
 Zustände steht in einer Flucht. Drei Teile sind nötig:
 
@@ -166,13 +170,16 @@ Zustände steht in einer Flucht. Drei Teile sind nötig:
 hellen Grund abgedunkelt. Die gedämpften Akzente sind Absicht und nicht zu
 „korrigieren“. Neue Farben nur aus dieser Palette ableiten.
 
-Ausnahme:
+Seit 07.12.2026 gibt es nur noch ein Rot: `amrred` = `#C1121F`, das
+Flächenrot der Palette (Logo-Rot). Es färbt nur Tag-Chips und Gefahr-Kästen.
+`amrwarm` bleibt als Alias (`\colorlet{amrwarm}{amrred}`), damit ältere
+Verweise weiter bauen; nicht wieder zu einer eigenen Farbe machen. Das frühere
+`amrred` `#C21E3C` und `amrcheckred` `#FF3B5C` entfallen. Das Linienrot
+`#EE4451` der Palette ist für dunklen Grund und kommt in den Notizen nicht vor.
 
-- `amrwarm` `#C1121F` (Rot aus dem Logo): Tag-Chips, Code-Kommentare (§8)
-  und der Haken erledigter Aufgaben (§5).
-
-Die frühere Sonderfarbe `amrcheckred` `#FF3B5C` gibt es seit 07.12.2026
-nicht mehr.
+Abgeleitet für das Code-Panel `#F2F6FA` (§8): `amrcodegreen` `#0A813A` und
+`amrcodeorange` `#B1560E`. `amrgreen` und `amrorange` erreichen dort nur 4,1:1
+und 3,95:1, die Ableger 4,6:1 (WCAG 2, eigene Rechnung).
 
 Werte und Herkunft stehen bei den `\definecolor`-Zeilen im Style.
 
@@ -201,11 +208,16 @@ awk '/^> \[!/{t=NR; titel=$0; getline; if ($0 != ">") print FILENAME":"t": "tite
 pdftotext -layout docs/<ordner>/<notiz>.pdf - | grep "qty\|textbackslash"   # muss leer bleiben
 ```
 
-## 8. Warmer Akzent `amrwarm` und Token-Fallbacks
+## 8. Code-Farben und Token-Fallbacks
 
-**Regel (Style):** `amrwarm` färbt nur Tag-Chips (ohne Hintergrund),
-Code-Kommentare und den Haken erledigter Aufgaben. Die Trennlinie unter dem
-Titel ist `amrcyan`. Nicht mit `amrred` (kritisch) zusammenlegen.
+**Regel (Style, `amr-code.theme`):** Kein Rot im Code. Das Makefile übergibt
+`--syntax-highlighting=latex/amr-code.theme` (pandoc ≥ 3.8, ersetzt
+`--highlight-style`). Das Theme nimmt nur Palettenfarben: Kommentare `amrmut`
+`#5C6E82` kursiv, Schlüsselwörter und Präprozessor `amrcyan` `#007A99` fett,
+Zeichenketten `amrcodegreen` `#0A813A`, Zahlen und Konstanten `amrcodeorange`
+`#B1560E`, alles andere `amrtxt`. Der Code steht in einem Panel
+(`amrcode`-Stil von tcolorbox: `amrpanel`, Rahmen `amrline`, umbrechbar). Die
+Trennlinie unter dem Titel ist `amrcyan`.
 
 **Symptom ohne Fallback:** Abbruch bei Dokumenten ohne Code oder nur mit
 ```` ```markdown ````-Blöcken (`\CommentTok` bzw. `Shaded` undefiniert).
@@ -214,9 +226,9 @@ Titel ist `amrcyan`. Nicht mit `amrred` (kritisch) zusammenlegen.
 `Shaded` nur, wenn das Dokument eigenes Highlighting enthält.
 
 **Fix (Style, nicht entfernen):** In `\AtBeginDocument` steht je ein
-`\providecommand`-Fallback vor dem `\renewcommand` (`CommentTok`,
-`DocumentationTok`, `CommentVarTok`, `NormalTok`) und eine leere
-`Shaded`-Umgebung, falls keine existiert.
+`\providecommand`-Fallback (`CommentTok`, `DocumentationTok`, `CommentVarTok`
+in `amrmut` kursiv, `NormalTok`) und eine leere `Shaded`-Umgebung, falls keine
+existiert; danach wird `Shaded` auf das Panel umdefiniert.
 
 **`mdcode.lua`:** skylighting kennt in Markdown keine Kommentare. Der Filter setzt
 ```` ```markdown ````- und ```` ```md ````-Blöcke selbst: Zeilen mit `#` als
@@ -239,6 +251,11 @@ einer Linux-Sandbox). Dasselbe gilt für `pdflscape.sty` (§10).
 
 **Prüfen:** `kpsewhich siunitx.sty pdflscape.sty` liefert zwei Pfade.
 
+**Binärpräfixe (Style):** siunitx kennt KiB, MiB und GiB nicht. Der Style
+erklärt `\kibibyte`, `\mebibyte` und `\gibibyte` (`\DeclareSIUnit`); in der
+Notiz `\unit{\mebibyte}` bzw. `\qty{8,0}{\mebibyte}`. `\kilo\byte` bleibt
+für dezimale Kilobyte.
+
 ## 10. SVG-Grafiken (`images/`, `rsvg-convert`, `querformat.lua`)
 
 **Einbinden (Markdown):** Als eigener Absatz mit Klammer-Syntax; der Alt-Text wird
@@ -254,6 +271,13 @@ Obsidian:
 |:----------------------------------------------------------|:--------------------------------------------------------------------------------|
 | ohne `width`, `{width=100%}`, `{.quer}`                   | eigene Querformatseite, Breite `\linewidth`, Höhe höchstens `0.8\textheight`    |
 | `{width=70%}` (unter 100 %), `{width=8cm}`, `{.hoch}`     | im Hochformat an Ort und Stelle, Höhe höchstens `0.7\textheight`                |
+| Block in `::: quer` … `:::` (Tabelle, Code)               | eigene Querformatseite mit den Überschriften direkt davor                       |
+
+Querformat nur für Inhalt, der im Hochformat nicht passt (Entscheidung
+07.12.2026): breite Schaltpläne, Tabellen mit vielen Spalten. Eine Grafik, die
+im Hochformat lesbar bleibt, bekommt `{.hoch}` oder eine Breite. Die Kopfzeile
+der Querformatseite zeigt den laufenden Abschnitt (pdflscape verliert sonst
+die Marke; der Style setzt sie in `\LS@rot` neu).
 
 Absolute Breiten gehen in `cm`, `mm`, `in` und `pt`; `{.hoch}` ohne `width` heißt
 volle Breite.
@@ -276,6 +300,16 @@ $$
 
 - Text mit Leerzeichen am Anfang eines `<tspan>` braucht `xml:space="preserve"`,
   sonst fasst rsvg sie weg (`$python3` statt `$ python3`).
+- Schriften: `font-family="TeX Gyre Pagella"` für Beschriftungen,
+  `"JetBrains Mono"` für Namen und Code. Das Makefile ruft `rsvg-convert` mit
+  `FONTCONFIG_FILE=latex/fonts.conf` und `PANGOCAIRO_BACKEND=fc` auf; so kommen
+  die Schriften aus `latex/fonts/`. Ohne `PANGOCAIRO_BACKEND=fc` nimmt pango auf
+  macOS CoreText, ignoriert fontconfig und setzt Menlo oder Helvetica.
+- Ligaturen in SVG: librsvg ignoriert `font-feature-settings` und
+  `font-variant-ligatures`. JetBrains Mono macht aus `++` sonst eine Ligatur;
+  das zweite Zeichen in ein eigenes `<tspan dx="0">` setzen
+  (`g+<tspan dx="0">+</tspan>`).
+- Farben nur aus der Palette, kein Rot außer `#C1121F`.
 
 **Ablauf:**
 
@@ -399,7 +433,9 @@ wird daraus `^>`, `std^:cout ^<` oder `g^+`.
 **Ursache:** JetBrains Mono setzt Code-Ligaturen über das OpenType-Feature
 `calt`. `\defaultfontfeatures{}` schaltet nur die TeX-Ligaturen ab.
 
-**Fix (Style):** `RawFeature=-calt` in `\setmonofont`.
+**Fix (Style):** `RawFeature=-calt` in `\setmonofont`. Dazu `HyphenChar=None`:
+Code wird nie mit Trennstrich getrennt; Umbruchstellen im Inline-Code setzt
+`feinsatz.lua` (§19). In SVG-Grafiken hilft `calt` nicht, siehe §10.
 
 **Prüfen:** `pdftotext -layout <notiz>.pdf - | grep '\^[:<>+&/=-]'` muss leer
 bleiben.
@@ -434,20 +470,27 @@ $$
 n = \sum_i \max\!\left(1,\ \left\lceil \frac{\ell_i}{70} \right\rceil\right)
 $$
 
-und verlangt in Einheiten von `\baselineskip`
+und verlangt
 
 $$
-b = \begin{cases} n & \text{für } n \le 20 \\ 6 & \text{für } n > 20 \end{cases}
-\; + \; 1{,}5 \; + \; 3\,h \; + \; e ,
+b = k \cdot \texttt{\textbackslash AmrCodeZeile}
+\; + \; (1{,}5 + 3\,h + e) \cdot \texttt{\textbackslash baselineskip},
+\qquad
+k = \begin{cases} n & \text{für } n \le 20 \\ 6 & \text{für } n > 20 \end{cases},
 \qquad
 e = \left\lceil \frac{z}{95} \right\rceil + 0{,}5 .
 $$
+
+`\AmrCodeZeile` ist der Zeilenabstand des Codes (`\footnotesize`), im Style
+einmal gemessen. Bis 07.12.2026 zählte der Filter Codezeilen in
+`\baselineskip` des Fließtexts und verlangte etwa 20 % zu viel; ein Block, der
+noch passte, sprang auf die nächste Seite und ließ unten ein Drittel leer.
 
 Dabei ist $h$ die Zahl der mitgenommenen Überschriften und $z$ die Zeichenzahl
 des Einleitungsabsatzes ($e = 0$ ohne Einleitung). Blöcke bis 20 Zeilen bleiben
 also ganz; längere dürfen umbrechen, nur Überschrift, Einleitung und die ersten
 6 Zeilen bleiben zusammen. Der Fließtext-Zeilenabstand ist größer als eine
-Codezeile, der Filter verlangt also eher zu viel Platz als zu wenig.
+Codezeile; deshalb die eigene Einheit `\AmrCodeZeile`.
 
 `codeblock.lua` läuft vor `mdcode.lua`, weil dieses ```` ```markdown ````-Blöcke in
 RawBlocks umwandelt.
@@ -456,7 +499,11 @@ RawBlocks umwandelt.
 gemessenen Höhe statt einer Schätzung:
 `\AmrBrauchtPlatz{\dimexpr\ht\AmrBildBox + (3 + 3h + e)\baselineskip}`.
 
-**Grenze:** Beide Filter wirken nur auf der obersten Blockebene. In Callouts
+**Zitate und Callouts (`feinsatz.lua`, §19):** Ein Absatz auf „:“ direkt vor
+einem Zitat oder Callout bleibt mit dessen Anfang zusammen, samt Überschriften
+davor: `\AmrBrauchtPlatz{(4{,}5 + e + 3h)\baselineskip}`.
+
+**Grenze:** Die Filter wirken nur auf der obersten Blockebene. In Callouts
 (tcolorbox) und Listen gibt es keinen Zusammenhalt.
 
 **Preis:** Auf der verlassenen Seite bleibt unten mehr Weißraum.
@@ -473,30 +520,33 @@ unten oft mehr. Mit $1\,\mathrm{pt} = \tfrac{25{,}4}{72}\,\mathrm{mm} \approx
 2{,}8\,\mathrm{mm}$ außerhalb des Druckbereichs; die QR-Module begannen schon
 bei $4{,}6\,\mathrm{mm}$.
 
-**Fix (Style):** `\AmrBrandRand` $= 18\,\mathrm{pt} \approx 6{,}35\,\mathrm{mm}$
-für den QR-Code. Nicht wieder näher an den Rand rücken. Der Satzspiegel beginnt
-bei $30\,\mathrm{mm}$ (`geometry:margin=3cm`), Seite 1 hat keine Fußzeile; der
-QR-Code endet bei $18 + 36 = 54\,\mathrm{pt} \approx 19\,\mathrm{mm}$ und
+**Fix (Style):** Die QR-Module beginnen $7{,}7\,\mathrm{mm}$ vom rechten und
+unteren Papierrand. Nicht wieder näher an den Rand rücken. Der Satzspiegel
+beginnt bei $30\,\mathrm{mm}$ (`geometry:margin=3cm`), Seite 1 hat keine
+Fußzeile; das QR-Bild endet bei $6{,}1 + 13{,}2 \approx 19\,\mathrm{mm}$ und
 berührt den Text nicht.
 
-**QR-Code:** `\AmrQRBreite` $= 36\,\mathrm{pt} \approx 12{,}7\,\mathrm{mm}$
-(vorher 56, dann 42 pt). Er hat 29 × 29 Module mit je 20 px im 740-px-Bild, die
-Ruhezone von 4 Modulen steckt im Bild selbst. Daraus folgen
+**QR-Code (seit 07.12.2026 Vektor):** `latex/qr-github-unger-robotics.svg`
+und `.pdf` erzeugt `skripte/qr_github.py` (segno, PDF über `rsvg-convert`, weil
+xdvipdfmx segnos PDF ablehnt). Die URL steht in Großbuchstaben
+(`HTTPS://GITHUB.COM/UNGER-ROBOTICS`): Im alphanumerischen Modus reicht
+Version 2 mit 25 × 25 Modulen statt Version 3 mit 29, Fehlerkorrektur M. Die
+Ruhezone von 4 Modulen steckt im Bild, also 33 Module Bildbreite. Der Style
+rechnet
 
 $$
-m = 36\,\mathrm{pt} \cdot \frac{20\,\mathrm{px}}{740\,\mathrm{px}}
-\approx 0{,}97\,\mathrm{pt} \approx 0{,}34\,\mathrm{mm},
-\qquad
-18\,\mathrm{pt} + 4\,m \approx 21{,}9\,\mathrm{pt} \approx 7{,}7\,\mathrm{mm}.
+m = \texttt{\textbackslash AmrQRModul} = 0{,}40\,\mathrm{mm},\qquad
+\texttt{\textbackslash AmrQRBreite} = 33\,m = 13{,}2\,\mathrm{mm},\qquad
+\texttt{\textbackslash AmrBrandRand} = 7{,}7\,\mathrm{mm} - 4\,m = 6{,}1\,\mathrm{mm}.
 $$
 
-Die Module beginnen also $7{,}7\,\mathrm{mm}$ vom Rand, der Code selbst ist
-$29\,m \approx 10{,}0\,\mathrm{mm}$ breit. Das ist die untere Grenze: Der Code
-bleibt lesbar, solange Druck und Kamera zusammen weniger als etwa ein halbes
-Modul verwischen, hier $0{,}17\,\mathrm{mm}$ (Simulation mit zxing, kein
-Druckversuch). Schwarz lassen: Ein grauer Code wird auf Laserdruckern
-gerastert und scannt schlechter. Scannt ein Ausdruck nicht, `\AmrQRBreite` auf
-$42\,\mathrm{pt}$ setzen.
+Der Code selbst ist $25\,m = 10{,}0\,\mathrm{mm}$ breit wie zuvor, die Module
+aber $0{,}40$ statt $0{,}34\,\mathrm{mm}$ groß. GitHub leitet die
+Großschreibung auf das Profil weiter; der Link im PDF (`\AmrBrandURL`) bleibt
+klein geschrieben. Schwarz lassen: Ein grauer Code wird auf Laserdruckern
+gerastert und scannt schlechter. Scannt ein Ausdruck nicht, `\AmrQRModul` auf
+$0{,}5\,\mathrm{mm}$ setzen. Geprüft mit OpenCV bei 300 und 200 dpi, kein
+Druckversuch.
 
 **Logo:** Es steht nicht mehr in der Ecke, sondern hängt links vor der ersten
 Titelzeile (`\AmrTitelLogo` im Titel-Block), `\AmrLogoBreite`
@@ -505,7 +555,9 @@ $= 30\,\mathrm{pt} \approx 10{,}6\,\mathrm{mm}$ (vorher 56, dann 42 pt),
 $16\,\mathrm{mm}$ vom Papierrand, der Druckbereich ist kein Thema mehr. In
 dieser Größe ist es ein Signet wie das KI-Symbol vor seiner Zeile. Seit Logo
 v04 zeigt es Piktogramme statt Text; alle vier bleiben in dieser Größe
-unterscheidbar. Größer: `\AmrLogoBreite` auf $42\,\mathrm{pt}$ setzen.
+unterscheidbar. Seit 07.12.2026 steht hier die Kleinform
+`latex/logo-jan-rund-klein.pdf` (Vektor, ohne Code-Streifen); Seite 1 enthält
+kein Rasterbild mehr. Größer: `\AmrLogoBreite` auf $42\,\mathrm{pt}$ setzen.
 
 **Prüfen:** Seite 1 in tatsächlicher Größe drucken, den QR-Code mit dem Handy
 scannen. Dazu Seite 1 mit 300 dpi rendern (A4 = 2481 × 3508 px) und einen
@@ -604,9 +656,9 @@ qpdf --json=2 --json-key=qpdf <notiz>.pdf | grep -o '"/URI": "[^"]*%[^"]*"'
 
 Die Links enthalten `%C3%BC` usw. wie in der Notiz.
 
-## 18. KI-Zeile mit Symbol (`kisymbol.lua`, `\kisymbol`)
+## 18. KI-Zeile im Titelblock (`kisymbol.lua`, `\kisymbol`)
 
-**Regel:** Die Kopfzeile steht einmal direkt unter der H1:
+**Regel:** Die Kopfzeile steht in der Notiz einmal direkt unter der H1:
 
 ```markdown
 **KI:** Claude Opus 5.5, überarbeitet von Claude Fable 5.2, von Jan Unger gepromptet und korrigiert · **Version:** 2026-11-27
@@ -616,17 +668,21 @@ Nach dem Modell folgen zwei Zusätze, jeder nur, wenn er zutrifft:
 „überarbeitet von <Modell>“ und „von Jan Unger gepromptet und korrigiert“.
 Ohne beide lautet die Zeile `**KI:** Claude Opus 5.5 · **Version:** 2026-11-27`.
 
-**Umsetzung:** `kisymbol.lua` steht nicht im Makefile; `callouts.lua` lädt es
-in seinen letzten Zeilen mit. Nach einer Änderung an `kisymbol.lua` deshalb
-`make -B`, das Makefile kennt die Datei nicht als Abhängigkeit. Der Filter
-macht aus dem Absatz, der mit dem fetten `KI:` beginnt, eine `\kizeile{…}` aus
-dem Style: die Zeile eine Stufe kleiner (`\small`), davor statt „KI:“ das
-Symbol `\kisymbol`, ein dunkler Kreis (`amrdark`) mit weißem „KI“ in Oswald.
-Die frühere Schreibweise `**KI-Nutzung:**` wird genauso gesetzt, alte Notizen
-müssen nicht geändert werden. In Obsidian bleibt „KI:“ als Text stehen. Die
-Zeile entsteht nur, wenn `**KI:**` das erste Element des Absatzes ist und der
-Doppelpunkt innerhalb der Sternchen steht. Größe von Symbol und Zeile: im
-Style bei `\kisymbol` und `\kizeile`.
+**Umsetzung (seit 07.12.2026):** Die Zeile steht im PDF nicht mehr im Text,
+sondern im Titelblock unter dem Datum. `kisymbol.lua` nimmt den Absatz heraus,
+teilt ihn am „·“ und setzt `\AmrKISetzen{Text}{Version}` vor das Datum
+(`meta.date`; `-V header-includes` im Makefile würde Metadaten-Includes
+überschreiben). Der Style (`\AmrKIBlock`) setzt die Zeile `\small` in `amrmut`
+mit dem Symbol `\kisymbol` davor. Passt alles in eine Zeile, steht
+„Text · Version“; sonst hängt der Text unter dem Symbol ein, und „Version: …“
+bekommt eine eigene Zeile ohne Trennpunkt.
+
+`kisymbol.lua` steht nicht im Makefile; `callouts.lua` lädt es in seinen letzten
+Zeilen mit. Das Makefile führt die Datei aber unter den Abhängigkeiten. Die
+frühere Schreibweise `**KI-Nutzung:**` wird genauso behandelt. In Obsidian
+bleibt „KI:“ als Text stehen. Die Zeile wird nur erkannt, wenn `**KI:**` das
+erste Element des Absatzes ist und der Doppelpunkt innerhalb der Sternchen
+steht. Größe des Symbols: im Style bei `\kisymbol`.
 
 **Prüfen:**
 
@@ -634,3 +690,35 @@ Style bei `\kisymbol` und `\kizeile`.
 pdftotext -layout <notiz>.pdf - | grep -n 'KI-Nutzung\|KI:'   # muss leer bleiben
 pdftotext -layout <notiz>.pdf - | grep -n '^ *KI '             # die Kopfzeile
 ```
+
+## 19. Satz-Feinheiten (`feinsatz.lua`)
+
+`feinsatz.lua` läuft als letzter Filter, nach `querformat.lua`, und regelt, was
+kein anderer Filter abdeckt:
+
+1. **Titel doppelt:** Ist die erste Überschrift eine H1 mit dem Text des
+   Titels, entfällt sie; der Titelblock zeigt ihn schon. Bleibt keine H1,
+   rücken alle Überschriften eine Ebene auf, damit `\section` die oberste
+   Ebene ist und die Kopfzeile rechts füllt. Der Titel im YAML-Kopf und die H1
+   müssen dafür wörtlich gleich sein. Ein gerades `"` am Ende eines Titels
+   schneidet das `sed` im Makefile ab: typografische Anführungszeichen „…“
+   verwenden.
+2. **Zitat und Kasten:** Zusammenhalt mit dem Einleitungsabsatz (§14).
+3. **Abgesetzte Formeln:** Ein Absatz, der nur aus `$$…$$` besteht, wird an den
+   Absatz davor gehängt. Sonst stünde über der Formel fast doppelt so viel Luft
+   wie darunter. Der Style setzt außerdem `\abovedisplayshortskip` gleich
+   `\abovedisplayskip`: Nach einer kurzen Zeile klebte die Formel sonst am Text.
+4. **Literaturverzeichnis:** Absätze unter „Literaturverzeichnis“, „Literatur“,
+   „Quellen“ oder „Quellenverzeichnis“ bekommen einen hängenden Einzug
+   (`AmrLiteratur` im Style).
+5. **Inline-Code:** Umbruchstellen ohne Trennstrich nach `/` und `_`, bei mehr
+   als 20 Zeichen auch nach `-` und `.`. Kurze Bezeichner bleiben ganz. Nicht in
+   Überschriften (Lesezeichen).
+
+Die Kopfzeile rechts zeigt den ersten Abschnitt, der auf der Seite beginnt
+(LaTeX-Standard `\rightmark`), sonst den laufenden. Unterabschnitte ändern sie
+nicht.
+
+**Prüfen:** Titel erscheint auf Seite 1 einmal
+(`pdftotext -l 1 <notiz>.pdf - | grep -c '<Titelanfang>'`), Formeln stehen mit
+gleichem Abstand über und unter, Literatureinträge hängen ein.

@@ -2,7 +2,7 @@
 % AMR-Dashboard — Farbdesign-Blatt (Palette + Typografie), XeLaTeX
 \documentclass[10pt]{article}
 \usepackage{fontspec}
-\usepackage[a4paper,margin=13mm]{geometry}
+\usepackage[a4paper,margin=13mm,top=10mm,bottom=13mm,footskip=6mm]{geometry}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
 \usepackage{amssymb}
@@ -20,11 +20,16 @@
 \definecolor{amrmut}{HTML}{8FA3B8}
 \definecolor{amrdim}{HTML}{5C6E82}
 % Serien-Akzente aus den anderen <Buch>-VIS.html
-\definecolor{amrred}{HTML}{C1121F}  % Rot aus dem Logo (bis 07.12.2026 FF3B5C)
+\definecolor{amrred}{HTML}{C1121F}  % Flächenrot aus dem Logo (bis 07.12.2026 FF3B5C)
+\definecolor{amrredtext}{HTML}{EE4451}  % Linienrot: Text und dünne Linien auf Dunkel (seit 07.12.2026)
+\definecolor{amrcodegreen}{HTML}{00FF00}  % Code-Grün: nur Binärwerte in Logo und Plakette
 \definecolor{amryellow}{HTML}{FFD75A}
 \definecolor{amrviolet}{HTML}{8A7DFF}
 \definecolor{amrwhitelv}{HTML}{F2F6FA}
 \pagecolor{amrbg}\color{amrtxt}
+% tcolorbox setzt im Kasten coltext (Default schwarz): ohne diese Zeile stünden
+% Schriftmuster und Kartentitel schwarz auf dunkler Fläche (bis 07.12.2026).
+\tcbset{coltext=amrtxt}
 
 % ── Fonts (lokal) ──
 \setmainfont{JetBrainsMono}[Path=./fonts/,Extension=.ttf,
@@ -47,8 +52,10 @@
   left=9pt,right=9pt,top=5pt,bottom=5pt,height=1.75cm,valign=top]
 {\dispsemi\Large\color{#2}#3}\par\vspace{2pt}
 {\normalsize\color{#2}#4}\par\vfill
-{\footnotesize\color{#2}#5}
+{\footnotesize\color{#2}\AmrRolle #5}
 \end{tcolorbox}}
+% Fünf Felder in einer Reihe: Rolle eine Stufe kleiner, damit sie in eine Zeile passt.
+\let\AmrRolle\relax
 
 % Badge / Chip (Muster im Einsatz)
 \newtcbox{\badgeraw}[1][amrcyan]{on line,nobeforeafter,boxrule=0.7pt,arc=2pt,
@@ -80,15 +87,16 @@
 \swatch{amrline}{amrtxt}{-{}-line}{\#1D2C40}{Rahmen, Trennlinien}
 \end{tcbraster}
 
-\vspace{3pt}
+\vspace{1pt}
 {\dispmed\color{amrmut}\footnotesize\addfontfeatures{LetterSpace=10.0}\MakeUppercase{Akzente}}\par\vspace{4pt}
 \begin{tcbraster}[raster columns=3,raster equal height=rows,raster column skip=8pt,raster row skip=6pt]
 \swatch{amrcyan}{amrbg}{-{}-cyan}{\#00E5FF}{Primärakzent · Fokus · aktiv}
 \swatch{amrgreen}{amrbg}{-{}-green}{\#00FF66}{Positiv · Praxis-Marker}
 \swatch{amrorange}{amrbg}{-{}-orange}{\#FF8A3D}{Warnung · Esoterik}
 \end{tcbraster}
+{\color{amrdim}\scriptsize Grün in zwei Rollen: \textcolor{amrgreen}{-{}-green \#00FF66} bleibt Positiv/Praxis im Dashboard, \textcolor{amrcodegreen}{Code-Grün \#00FF00} nur für Binärwerte in Logo und Plakette.}\par
 
-\vspace{3pt}
+\vspace{1pt}
 {\dispmed\color{amrmut}\footnotesize\addfontfeatures{LetterSpace=10.0}\MakeUppercase{Text-Hierarchie}}\par\vspace{4pt}
 \begin{tcbraster}[raster columns=3,raster equal height=rows,raster column skip=8pt,raster row skip=6pt]
 \swatch{amrtxt}{amrbg}{-{}-txt}{\#E6EEF5}{Vordergrund / Fließtext}
@@ -96,15 +104,17 @@
 \swatch{amrdim}{amrtxt}{-{}-dim}{\#5C6E82}{Tertiär / Metadaten}
 \end{tcbraster}
 
-\vspace{3pt}
+\vspace{1pt}
 {\dispmed\color{amrmut}\footnotesize\addfontfeatures{LetterSpace=10.0}\MakeUppercase{Serien-Akzente (weitere Bücher)}}\par\vspace{4pt}
-\begin{tcbraster}[raster columns=4,raster equal height=rows,raster column skip=8pt,raster row skip=6pt]
-\swatch{amrred}{amrtxt}{-{}-red}{\#C1121F}{Fehler / kritisch}
-\swatch{amryellow}{amrbg}{-{}-yellow}{\#FFD75A}{Warnung / Highlight}
-\swatch{amrviolet}{amrtxt}{-{}-violet}{\#8A7DFF}{Zusatzakzent (Pose)}
+\begin{tcbraster}[raster columns=5,raster equal height=rows,raster column skip=8pt,raster row skip=6pt]
+\let\AmrRolle\scriptsize
+\swatch{amrred}{amrtxt}{-{}-red}{\#C1121F}{Fläche · kritisch}
+\swatch{amrredtext}{amrbg}{-{}-red-text}{\#EE4451}{Text auf Dunkel}
+\swatch{amryellow}{amrbg}{-{}-yellow}{\#FFD75A}{Warnung · Highlight}
+\swatch{amrviolet}{amrtxt}{-{}-violet}{\#8A7DFF}{Zusatz (Pose)}
 \swatch{amrwhitelv}{amrbg}{-{}-white-lv}{\#F2F6FA}{Highlight-Weiß}
 \end{tcbraster}
-{\color{amrdim}\scriptsize Rot seit 07.12.2026 \#C1121F wie im Logo (bisher \#FF3B5C) · Buch-Varianten: Rot \#FF4D5E · \#FF2A40 · Gelb/Warnung \#FFD75A · \#FFB800 (je nach Buch).}\par
+{\color{amrdim}\scriptsize Rot in zwei Rollen (seit 07.12.2026): -{}-red für Flächen und auf Weiß, \textcolor{amrredtext}{-{}-red-text} für Text und dünne Linien auf Dunkel (4,96:1 auf -{}-bg, 4,56:1 auf -{}-panel, 4,74:1 auf -{}-panel2; nicht auf -{}-line 3,75:1 oder Weiß 3,76:1) · Buch-Varianten: Rot \#FF4D5E · \#FF2A40, Gelb \#FFD75A · \#FFB800.}\par
 
 % ── Typografie ──
 \sechead{02}{Typografie}
@@ -127,9 +137,9 @@
 
 % ── Anwendung ──
 \sechead{03}{Farben im Einsatz}
-{\color{amrmut}\small Chips (Panel/Line + Akzentwert):}\par\vspace{4pt}
-\chip{Elemente}{4}\chip{Kapitel}{35}\chip{ISBN}{978-3-7578-9804-5}\par\vspace{4pt}
-{\color{amrmut}\small Evidenz-Badges (Farbe = Kategorie):}\par\vspace{4pt}
+{\color{amrmut}\small Chips (Panel/Line + Akzentwert):}\par\vspace{2pt}
+\chip{Elemente}{4}\chip{Kapitel}{35}\chip{ISBN}{978-3-7578-9804-5}\par\vspace{2pt}
+{\color{amrmut}\small Evidenz-Badges (Farbe = Kategorie):}\par\vspace{2pt}
 \badge{amrgreen}{anschlussfähig}\hspace{4pt}\badge{amrorange}{Esoterik/Meinung}\hspace{4pt}\badge{amrcyan}{Erfahrung/Praxis}\par\vspace{3pt}
 
 \begin{tcolorbox}[enhanced,boxrule=0pt,frame hidden,colback=amrpanel2,arc=2pt,
@@ -138,7 +148,6 @@
 {\color{amrmut}\small Panel2-Grund, farbiger \textbf{borderline west} als Kategorie-Signal (grün / orange / cyan). Text \textcolor{amrtxt}{txt} · \textcolor{amrmut}{mut} · \textcolor{amrdim}{dim}.}
 \end{tcolorbox}
 
-\vspace{4pt}
 {\color{amrdim}\footnotesize Radius 10px · Chips als Pillen (999px) · Fokusring \textcolor{amrcyan}{2px cyan} · erzeugt mit XeLaTeX (make), Fonts lokal eingebettet.}\par
 
 \end{document}

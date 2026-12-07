@@ -20,6 +20,12 @@
 --
 -- Dieselbe Breitenangabe wirkt in Obsidian; die SVG selbst braucht dafür eine
 -- viewBox und keine festen width/height (sonst skaliert sie dort nicht).
+--
+--   Querformat für andere Blöcke   ::: quer … :::
+--     Ein Fenced Div mit der Klasse quer (etwa um eine breite Tabelle) kommt
+--     ebenfalls auf eine eigene Querformatseite, Überschriften direkt davor
+--     wandern mit. Nur für Inhalte, die im Hochformat nicht in die Textbreite
+--     passen (E10, 07.12.2026).
 
 if not FORMAT:match("latex") then return {} end
 
@@ -141,11 +147,25 @@ end
 
 -- 1. Durchlauf, oberste Ebene: Querformat-Grafiken nehmen die Überschriften
 --    direkt davor mit.
+local function quer_div(b, ueberschriften)
+  local aus = pandoc.List({ pandoc.RawBlock("latex", "\\begin{landscape}") })
+  aus:extend(ueberschriften)
+  aus:extend(b.content)
+  aus:insert(pandoc.RawBlock("latex", "\\end{landscape}"))
+  return aus
+end
+
 local function oberste_ebene(doc)
   local neu = pandoc.List()
   for _, b in ipairs(doc.blocks) do
     local img, pdf = svg_figur(b)
-    if not img then
+    if b.t == "Div" and b.classes:includes("quer") then
+      local ueberschriften = pandoc.List()
+      while #neu > 0 and neu[#neu].t == "Header" do
+        ueberschriften:insert(1, neu:remove())
+      end
+      neu:extend(quer_div(b, ueberschriften))
+    elseif not img then
       neu:insert(b)
     elseif querformat(b, img) then
       local ueberschriften = pandoc.List()

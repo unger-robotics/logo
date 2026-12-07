@@ -21,6 +21,9 @@ FILTER_TABUMBRUCH = latex/tabellenumbruch.lua
 FILTER_MDCODE = latex/mdcode.lua
 FILTER_LOESUNG = latex/loesungen.lua
 FILTER_QUER = latex/querformat.lua
+FILTER_FEIN = latex/feinsatz.lua
+THEME = latex/amr-code.theme
+FONTCONF = latex/fonts.conf
 PREP = latex/prewiki.py
 DATEFMT = latex/gdate.py
 TAGS = latex/tags.py
@@ -30,7 +33,9 @@ SVGREFS = latex/svgrefs.py
 # tex_math_single_backslash schaltet diese Schreibweise im Reader frei (sonst
 # landet \mathrm{...} als roher LaTeX-Text außerhalb des Mathe-Modus).
 # Reihenfolge der Filter ist Absicht: codeblock vor mdcode (BUILD-HINWEISE §14),
-# tabellenumbruch nach codeblock (§16).
+# tabellenumbruch nach codeblock (§16), feinsatz als letzter (§19).
+# Syntaxfarben aus dem Theme latex/amr-code.theme (§8).
+# kisymbol.lua (§18) lädt callouts.lua mit, deshalb steht es nur in DEPS.
 PANDOC_OPTS = -f markdown+tex_math_single_backslash \
 	--pdf-engine=xelatex --toc --toc-depth=2 \
 	-H $(STYLE) \
@@ -42,6 +47,8 @@ PANDOC_OPTS = -f markdown+tex_math_single_backslash \
 	--lua-filter=$(FILTER_MDCODE) \
 	--lua-filter=$(FILTER_LOESUNG) \
 	--lua-filter=$(FILTER_QUER) \
+	--lua-filter=$(FILTER_FEIN) \
+	--syntax-highlighting=$(THEME) \
 	-V lang=de-DE \
 	-V papersize=a4 \
 	-V geometry:margin=3cm \
@@ -67,9 +74,14 @@ svgpdfs = $(patsubst %.svg,%.pdf,$(call svgdeps,$(1)))
 all: $(SVGPDF) $(PDF)
 
 # SVG -> PDF. Steht vor der Notiz-Regel %.pdf: %.md, weil GNU Make 3.81 bei
-# mehreren passenden Musterregeln die erste nimmt.
-images/%.pdf: images/%.svg
-	rsvg-convert -f pdf -o "$@" "$<"
+# mehreren passenden Musterregeln die erste nimmt. FONTCONFIG_FILE: rsvg-convert
+# findet nur die Schriften aus latex/fonts/ (TeX Gyre Pagella, JetBrains Mono),
+# ohne systemweite Installation und ohne Ersatz durch Helvetica (§10).
+# PANGOCAIRO_BACKEND=fc: Pango nimmt unter macOS sonst CoreText und übergeht
+# fontconfig (dann Menlo statt JetBrains Mono); unter Linux ohne Wirkung.
+SVGFONTS = FONTCONFIG_FILE="$(CURDIR)/$(FONTCONF)" PANGOCAIRO_BACKEND=fc
+images/%.pdf: images/%.svg $(FONTCONF)
+	$(SVGFONTS) rsvg-convert -f pdf -o "$@" "$<"
 
 .SECONDEXPANSION:
 
@@ -85,7 +97,8 @@ images/%.pdf: images/%.svg
 # aber nicht vorhanden, wird gewarnt und übersprungen (\AmrTitleImage leer).
 # Datei-Argumente ($<, $@) sind gequotet, damit Sonderzeichen nicht umbrechen.
 DEPS = $(STYLE) $(FILTER) $(FILTER_TABLE) $(FILTER_LINKS) $(FILTER_CODE) $(FILTER_TABUMBRUCH) \
-	$(FILTER_MDCODE) $(FILTER_LOESUNG) $(FILTER_QUER) $(PREP) $(DATEFMT) $(TAGS) $(SVGREFS)
+	$(FILTER_MDCODE) $(FILTER_LOESUNG) $(FILTER_QUER) $(FILTER_FEIN) latex/kisymbol.lua \
+	$(THEME) $(PREP) $(DATEFMT) $(TAGS) $(SVGREFS)
 
 # Notiz-Pfad aus dem Ziel ableiten ($$(basename $$@).md), nicht aus $$*
 # (BUILD-HINWEISE §10). Nicht $$(@:.pdf=.md) schreiben: Den Doppelpunkt liest

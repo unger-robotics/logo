@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Build-Artefakte: per make neu erzeugbar
+notizen/*.pdf
+images/**/*.pdf
+
+# Hilfsdateien des Farbblatt-Builds (make -C latex clean)
+latex/*.aux
+latex/*.log
+latex/*.out

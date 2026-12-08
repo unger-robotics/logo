@@ -2,7 +2,7 @@
 title: Design-Farben — Cover/Logo „Bus. Roboter. Kraft & Ausdauer. Stock & Klinge.“
 type: referenz
 projekt: cover-bus-bot-berg
-geändert: 2026-12-07 (Logo und Plakette v06 mit Obus und Beruf-Gruppe; ausführliche Fassung der Farb-Doku im ersten Git-Commit)
+geändert: 2026-12-08 (Logo und Plakette v07 — Obus fährt nach rechts, Diagnose mit Rechtecksignal; ausführliche Fassung der Farb-Doku im ersten Git-Commit)
 tags: [design, farben, cover, logo, whatsapp, github]
 quellen:
   - AMR-Dashboard Design-Tokens
@@ -13,15 +13,16 @@ quellen:
 
 # Design-Farben — Cover/Logo „Bus. Roboter. Kraft & Ausdauer. Stock & Klinge.“
 
-Stand v06 (07.12.2026). Master sind die Vektordateien
+Stand v07 (08.12.2026). Master sind die Vektordateien
 `master/logo-jan-quadrat.svg` (1080×1080, kreissicher, Schutzzone r=505),
 `master/logo-jan-status.svg` (1080×1920), `master/logo-jan-rund.svg`
 (Kreisbeschnitt) und die Kleinform `master/logo-jan-rund-klein.svg`. Die PNG-Master
 `master/cover-bus-bot-berg-final-{quadrat,status}.png` sind daraus gerendert.
 Einsatz als allgemeines Logo (GitHub, Google-Konto, Handy-Kontakt, WhatsApp).
-Eigenständig daneben: `master/plakette-jan.svg` (siehe Plakette). Die Piktogramme
-Obus, Diagnose, Datenbus und Mechanik liegen einzeln als
-`master/piktogramm-*.svg`; Logo-Obus, Plakette und Piktogramme erzeugt
+Eigenständig daneben: `master/plakette-jan.svg` (siehe Plakette). Alle
+Piktogramme liegen einzeln als `master/piktogramm-*.svg`: Obus, Kettlebell,
+Stock und Klinge, Roboterarm (wie im Logo) sowie Diagnose, Datenbus und
+Mechanik (Plakette); Logo-Obus, Plakette und Piktogramme erzeugt
 `skripte/obus_beruf.py`.
 
 ## Palette
@@ -72,29 +73,33 @@ ein Rot `amrred` = `#C1121F` für Tags und Gefahr-Kästen; Code-Farben
 
 | Zeile                 | Bereich    | Steht für                             | Piktogramm               |
 |-----------------------|------------|---------------------------------------|--------------------------|
-| **BUS.**              | Beruf      | [Ort]er Obus; Beruf: Kfz-Mechatroniker (Meister) | Obus, Seitenansicht, Stromabnehmer am Fahrdraht |
+| **BUS.**              | Beruf      | [Ort]er Obus; Beruf: Kfz-Mechatroniker (Meister) | Obus, Seitenansicht, Fahrtrichtung rechts, Stromabnehmer am Fahrdraht |
 | **ROBOTER.**          | Technik    | AMR-Projekt, Fahrzeugtechnik          | Knickarm mit Greifer     |
 | **KRAFT & AUSDAUER.** | Sport      | Eisen + Laufen, OCR, Triathlon, Hyrox | Kettlebell und Pulslinie |
 | **STOCK & KLINGE.**   | Kampfkunst | Filipino Martial Arts (Kali)          | Stock und Klinge gekreuzt |
 
 - Diagonale 32,2° durch die Bildmitte (wie bis v02); Sport-Paar oben
   links, Technik-Paar unten rechts. Jedes Paar steht mittig in seiner
-  Halbscheibe, die beiden Piktogramme parallel zur Diagonale versetzt; alle
-  vier liegen punktsymmetrisch zur Bildmitte. Kein Text im Logo, keine
+  Halbscheibe, die beiden Piktogramme parallel zur Diagonale versetzt;
+  Kettlebell, Stock und Klinge und Roboterarm wie bis v06, der Obus seit v07
+  aus der Punktsymmetrie gelöst (siehe unten). Kein Text im Logo, keine
   LED-Quadrate.
-- Obus: Stangenfuß zwischen Fahrzeugmitte und hinterem Drittel, Stange schräg
-  nach hinten oben, Schleifschuh am Fahrdraht; in der Seitenansicht decken
-  sich beide Stangen und beide Drähte, sichtbar ist je eins. Fahrtrichtung
-  links, damit Stange und Draht vom Code-Streifen weg zeigen; Strich 14 px wie
-  die Pulslinie. Abstand zum Code-Streifen 48 px (Regel: oben mindestens
-  44 px, unten mindestens 22 px vom Streifen), 66 px zum Roboterarm.
+- Obus: Fahrtrichtung rechts, die Türseite zum Betrachter (im Rechtsverkehr
+  rechts). Stangenfuß zwischen Fahrzeugmitte und hinterem Drittel, Stange
+  schräg nach hinten oben (links oben), Schleifschuh am Fahrdraht; in der
+  Seitenansicht decken sich beide Stangen und beide Drähte, sichtbar ist je
+  eins. Strich 14 px wie die Pulslinie. Gegenüber dem v05-Bus 75 px nach
+  rechts und 30 px nach unten verschoben, Größe gleich. Abstand zum
+  Code-Streifen 47 px (Regel: oben mindestens 44 px, unten mindestens 22 px
+  vom Streifen), 55 px zum Roboterarm, äußerster Punkt r = 442 px
+  [messung: Render 1080 px].
 - Piktogramme als eigene Vektorformen; Code-Zeilen in JetBrains Mono.
 
 ## Plattform-Regel
 
 Überall dieselbe Datei — nie neu zuschneiden, nie umfärben, keine
-Dark-Mode-Variante. Nur die Kleinform, sonst keine Varianten. Seit v06
-Profilbilder neu hochladen (Obus).
+Dark-Mode-Variante. Nur die Kleinform, sonst keine Varianten. Mit v07
+Profilbilder neu hochladen (Obus fährt nach rechts).
 
 | Einsatz                                              | Datei                                        |
 |------------------------------------------------------|----------------------------------------------|
@@ -145,6 +150,10 @@ Status-Spruch (WhatsApp-Info, spiegelt das Logo Zeile für Zeile):
 | 07.12.2026 | v06: Plakette mit Beruf-Gruppe statt Werkstatt, rechts unter dem Obus; Roboter-Gruppe in die Bahnschleife | Beruf als Gruppe wie Kali und Sport; nah am Obus, Bahn endet beim Beruf |
 | 07.12.2026 | v06: Figur ohne Stock, grüßt mit erhobener Hand; roter Laptop auf dem Werkstattwagen | Stock vor dem Obus las sich wie Winken; Laptop ist das Gerät (Rot) |
 | 07.12.2026 | v06: Diagnose-Laptop Rot, Zahnradpaar Cyan | Laptop ist das Gerät der Beruf-Gruppe, wie in der Szene am Obus |
+| 08.12.2026 | v07: Obus zurückgespiegelt, Fahrtrichtung rechts, 75 px nach rechts und 30 px nach unten; ersetzt „Fahrtrichtung links“ | Türseite: im Rechtsverkehr liegen die Fahrgasttüren rechts, der v06-Obus zeigte die linke Seite mit Türen |
+| 08.12.2026 | v07: Diagnose-Laptop mit Rechtecksignal (drei Pulse, Cyan, Strich 6); ersetzt „Diagnose nur Laptop“ | leerer Bildschirm las sich als „Computer“; Cyan und dünn nach Testansicht (Entwurf in Code-Grün) |
+| 08.12.2026 | v07: Übersetzung als i = z2/z1, das kleine Rad (z1 = 8) treibt das große (z2 = 12), i = 1,5 | übliche Notation mit Rad 1 als treibendem Rad; Zeichnung unverändert |
+| 08.12.2026 | v07: Datenbus in der Plakette größer, Strich kräftiger, ohne SG-Beschriftung | wirkte leichter als Laptop und Zahnräder; Beschriftung in Kali-Ziffergröße passte nicht in die Kästen |
 
 Verworfene Farben: Ziegelrot `#A83028`, Slate `#111820`, Off-White
 `#F0EDE7`, Lime `#00FF66` (für das Logo verworfen, im Dashboard weiter
@@ -152,8 +161,8 @@ Verworfene Farben: Ziegelrot `#A83028`, Slate `#111820`, Off-White
 
 ## Plakette
 
-`master/plakette-jan.svg` (1600×1000, PNG in `export/`), Stand v06
-(07.12.2026), nach dem Muster der Pioneer-Plakette, eigenständig neben dem
+`master/plakette-jan.svg` (1600×1000, PNG in `export/`), Stand v07
+(08.12.2026), nach dem Muster der Pioneer-Plakette, eigenständig neben dem
 Logo:
 
 - **Einheit:** unten rechts ein Bit: zwei Kreise mit 0 und 1, verbunden wie
@@ -165,13 +174,16 @@ Logo:
   Schrittarbeit als Koordinatensystem: vorderes Dreieck (Cyan), Querlinie
   (Weiß), hinteres Dreieck (Linienrot).
 - **Maßstab:** oben rechts eine Figur vor einem Obus (Umriss, Fahrtrichtung
-  links wie im Logo, ein Stromabnehmer am Fahrdraht). Die Figur grüßt mit
-  erhobener Hand wie bei Pioneer; neben ihr ein roter Laptop auf dem
-  Werkstattwagen, ein Kabel führt zum Obus.
-- **Beruf:** rechts unter dem Obus als Dreieck: oben Diagnose (Laptop, Rot),
-  unten links Datenbus (CAN-Bus mit zwei Datenleitungen, Steuergeräte SG1
-  bis SG4, Cyan), unten rechts Mechanik (Zahnradpaar, gleicher Modul, 12 und
-  8 Zähne, i = 1,5, Cyan). Kette: Laptop → Datenbus → Steuergeräte → Motor
+  rechts wie im Logo, ein Stromabnehmer am Fahrdraht). Die Figur grüßt mit
+  erhobener Hand wie bei Pioneer; links neben ihr ein roter Laptop auf dem
+  Werkstattwagen, ein Kabel führt zum Obus. Der Laptop am Wagen ist von der
+  Seite zu sehen und bleibt ohne Signal.
+- **Beruf:** rechts unter dem Obus als Dreieck: oben Diagnose (Laptop Rot,
+  Rechtecksignal Cyan), unten links Datenbus (CAN-Bus mit zwei
+  Datenleitungen und vier Steuergeräten, Cyan; in der Plakette ohne
+  Beschriftung SG1 bis SG4), unten rechts Mechanik (Zahnradpaar, gleicher
+  Modul: das kleine Rad z1 = 8 treibt das große z2 = 12, i = z2/z1 = 12/8 =
+  1,5 ins Langsame, Cyan). Kette: Laptop → Datenbus → Steuergeräte → Motor
   und Getriebe.
 - **Roboter:** in der Bahnschleife unten links der Roboterarm (Cyan) und das
   Wort ROBOTER, je Zeile links Hex, in der Mitte der Buchstabe (Cyan), rechts

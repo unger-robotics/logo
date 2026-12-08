@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
-"""Obus und Beruf-Gruppe (Logo und Plakette v06).
+"""Obus und Beruf-Gruppe (Logo und Plakette v07).
 
-Erzeugt aus den v05-Mastern (Git-Tag v05-vor-obus) die v06-Fassungen:
+Erzeugt aus den v05-Mastern (Git-Tag v05-vor-obus) die v07-Fassungen:
 
-- Piktogramme als eigene SVG-Dateien: Obus, Diagnose, Datenbus, Mechanik;
-- Logo (Quadrat, Status, Rund): der Bus wird ein Obus, gespiegelt (Fahrtrichtung
-  links), damit Stangen und Fahrleitung über dem Heck nicht an den Code-Streifen
-  stoßen; sonst unverändert;
-- Plakette: großer Bus als Obus (Fahrtrichtung links wie im Logo), Szene mit grüßender Figur und rotem Laptop auf dem
-  Werkstattwagen, Beruf-Gruppe (Diagnose, Datenbus, Mechanik) statt Werkstatt,
+- Piktogramme als eigene SVG-Dateien: Obus, Diagnose, Datenbus, Mechanik und die
+  drei weiteren Logo-Piktogramme Kettlebell, Stock und Klinge, Roboterarm
+  (unverändert aus dem Logo);
+- Logo (Quadrat, Status, Rund): der Bus wird ein Obus mit Fahrtrichtung rechts
+  (Türseite zum Betrachter wie im Rechtsverkehr), um OBUS_DX/OBUS_DY nach rechts
+  unten verschoben, damit Stange und Fahrdraht über dem Heck Abstand zum
+  Code-Streifen halten; sonst unverändert;
+- Plakette: großer Bus als Obus (Fahrtrichtung rechts wie im Logo), Szene mit grüßender Figur und rotem Laptop auf dem
+  Werkstattwagen (gespiegelt zu v06), Beruf-Gruppe (Diagnose, Datenbus, Mechanik) statt Werkstatt,
   Medaille mit der Kleinform des neuen Logos.
+
+v06 (07.12.2026) hatte den Obus gespiegelt (Fahrtrichtung links); der Stand liegt im
+Git-Tag v06-vor-korrektur.
 
 Aufruf aus dem Projektordner:
     skripte/.venv/bin/python skripte/obus_beruf.py [ziel]
@@ -24,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 QUELLE = "v05-vor-obus"          # Git-Stand der v05-Master
-DATUM = "07.12.2026"
+DATUM = "08.12.2026"
 
 BASIS, ROT, LINIENROT = "#0B131E", "#C1121F", "#EE4451"
 CYAN, WEISS = "#00E5FF", "#FFFFFF"
@@ -91,12 +97,20 @@ def obus_logo_inhalt():
     return obus_dach(14, 30, 7) + BUS_KOERPER
 
 
-def obus_logo_gruppe(tx, ty, s=1.008):
-    """Obus-Gruppe fürs Logo, gespiegelt: Fahrtrichtung links, Stange nach rechts oben.
+# Lage im Logo gegenüber dem v05-Bus: nach rechts unten, damit Stange und Fahrdraht
+# über dem Heck (links) Abstand zum Code-Streifen halten. Gemessen am Render 1080 px:
+# 47 px zum Code-Streifen (Regel unten mindestens 22 px), 55 px zum Roboterarm,
+# äußerster Punkt r = 442 px (Schutzzone 505 px).
+OBUS_DX, OBUS_DY = 75, 30
 
-    (tx, ty) ist die linke obere Ecke des Wagenkastens wie beim bisherigen Bus.
+
+def obus_logo_gruppe(tx, ty, s=1.008):
+    """Obus-Gruppe fürs Logo: Fahrtrichtung rechts, Türseite zum Betrachter, Stange nach links oben.
+
+    (tx, ty) ist die linke obere Ecke des Wagenkastens wie beim bisherigen Bus;
+    die Gruppe liegt um OBUS_DX/OBUS_DY daneben.
     """
-    return (f'<g transform="translate({f(tx + 340 * s)} {f(ty)}) scale({-s} {s})"><title>Obus</title>'
+    return (f'<g transform="translate({f(tx + OBUS_DX)} {f(ty + OBUS_DY)}) scale({s})"><title>Obus</title>'
             + obus_logo_inhalt() + '</g>')
 
 
@@ -104,11 +118,31 @@ def obus_logo_gruppe(tx, ty, s=1.008):
 # Gleicher Strich wie die Piktogramme der Plakette (Linien 10 bis 13 Einheiten,
 # dort auf 0,5 verkleinert), Höhe etwa 180 Einheiten.
 
+def rechtecksignal(x0, x1, y_tief, y_hoch, pulse=3):
+    """Rechtecksignal als Linienzug: Ruhepegel, pulse Rechteckpulse (Tastgrad 1/2), Ruhepegel."""
+    n = 2 * pulse + 1                     # tief, hoch, tief, … , tief
+    w = (x1 - x0) / n
+    pkt = [(x0, y_tief)]
+    for k in range(1, n):
+        x = x0 + k * w
+        y_vor, y_nach = (y_tief, y_hoch) if k % 2 else (y_hoch, y_tief)
+        pkt += [(x, y_vor), (x, y_nach)]
+    pkt.append((x1, y_tief))
+    return " ".join(f"{f(a)},{f(b)}" for a, b in pkt)
+
+
 def diagnose_inhalt():
-    """Aufgeklappter Laptop in Rot (Gerät der Beruf-Gruppe): Bildschirm mit Rahmen, Unterteil mit Griffmulde."""
+    """Aufgeklappter Laptop in Rot (Gerät der Beruf-Gruppe): Bildschirm mit Rahmen, Unterteil mit Griffmulde.
+
+    Auf dem Bildschirm ein Rechtecksignal wie am Oszilloskop: eine Linie, drei Pulse,
+    Cyan wie die übrigen Technik-Linien (Entscheidung Jan, 08.12.2026, statt Code-Grün),
+    Strich 6 mit runden Enden (bei 96 px Piktogrammhöhe gut 3 px).
+    """
     return (
         f'<rect x="0" y="0" width="200" height="132" rx="10" fill="{ROT}"/>'
         f'<rect x="12" y="12" width="176" height="108" rx="3" fill="{BASIS}"/>'
+        f'<polyline points="{rechtecksignal(26, 174, 92, 40)}" fill="none" stroke="{CYAN}" '
+        f'stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
         f'<path d="M-6 140H206L224 162Q226 170 218 170H-18Q-26 170 -24 162Z" fill="{ROT}"/>'
         f'<rect x="80" y="140" width="40" height="6" rx="2" fill="{BASIS}"/>'
     )
@@ -133,34 +167,40 @@ def schrift(text, x_mitte, grundlinie, groesse, farbe):
     return f'<g fill="{farbe}">' + "".join(teile) + "</g>"
 
 
-def datenbus_inhalt():
+def datenbus_inhalt(leitung=8, stich=6, punkt=7, luecke=14, beschriftung=True):
     """CAN-Bus: zwei Datenleitungen (CAN-H oben, CAN-L unten), vier Steuergeräte SG1 bis SG4
     abwechselnd oben und unten. Jedes Steuergerät hängt mit zwei Stichleitungen an beiden
     Datenleitungen: die innere endet an der nahen Leitung, die äußere kreuzt sie (mit Lücke,
     ohne Verbindung) und endet an der fernen; Verbindungspunkte nur an den Anschlüssen.
+
+    Vorgaben = einzelnes Piktogramm; die Plakette setzt kräftigere Striche und lässt die
+    Beschriftung weg (siehe plakette_beruf).
     """
     y_h, y_l = 82, 112             # CAN-H, CAN-L
     x0, x1 = 8, 324
     sg = ((50, True, "SG1"), (124, False, "SG2"), (198, True, "SG3"), (272, False, "SG4"))
-    t = [f'<g stroke="{CYAN}" stroke-width="8" stroke-linecap="round" fill="none">'
+    t = [f'<g stroke="{CYAN}" stroke-width="{f(leitung)}" stroke-linecap="round" fill="none">'
          f'<line x1="{x0}" y1="{y_h}" x2="{x1}" y2="{y_h}"/><line x1="{x0}" y1="{y_l}" x2="{x1}" y2="{y_l}"/></g>']
     for x, oben, name in sg:
         y_rand = 46 if oben else 148                 # Kante des Steuergeräts
         nah, fern = (y_h, y_l) if oben else (y_l, y_h)
         xn, xf = x - 12, x + 12
-        t.append(f'<line x1="{xn}" y1="{y_rand}" x2="{xn}" y2="{nah}" stroke="{CYAN}" stroke-width="6"/>')
-        t.append(f'<line x1="{xf}" y1="{nah - 9 if oben else nah + 9}" x2="{xf}" y2="{nah + 9 if oben else nah - 9}" '
-                 f'stroke="{BASIS}" stroke-width="14"/>')
-        t.append(f'<line x1="{xf}" y1="{y_rand}" x2="{xf}" y2="{fern}" stroke="{CYAN}" stroke-width="6"/>')
-        t.append(f'<circle cx="{xn}" cy="{nah}" r="7" fill="{CYAN}"/><circle cx="{xf}" cy="{fern}" r="7" fill="{CYAN}"/>')
+        h = leitung / 2 + 5                          # halbe Lücke um die nahe Leitung
+        t.append(f'<line x1="{xn}" y1="{y_rand}" x2="{xn}" y2="{nah}" stroke="{CYAN}" stroke-width="{f(stich)}"/>')
+        t.append(f'<line x1="{xf}" y1="{f(nah - h if oben else nah + h)}" x2="{xf}" y2="{f(nah + h if oben else nah - h)}" '
+                 f'stroke="{BASIS}" stroke-width="{f(luecke)}"/>')
+        t.append(f'<line x1="{xf}" y1="{y_rand}" x2="{xf}" y2="{fern}" stroke="{CYAN}" stroke-width="{f(stich)}"/>')
+        t.append(f'<circle cx="{xn}" cy="{nah}" r="{f(punkt)}" fill="{CYAN}"/><circle cx="{xf}" cy="{fern}" r="{f(punkt)}" fill="{CYAN}"/>')
         y = 2 if oben else 148
         t.append(f'<rect x="{x - 34}" y="{y}" width="68" height="44" rx="6" fill="{CYAN}"/>')
-        t.append(schrift(name, x, y + 31.5, 26, BASIS))
+        if beschriftung:
+            t.append(schrift(name, x, y + 31.5, 26, BASIS))
     return "".join(t)
 
 
-# Zahnradpaar: gleicher Modul m, z1 groß, z2 klein, Übersetzung i = z1/z2
-Z1, Z2, MODUL = 12, 8, 12.6
+# Zahnradpaar: gleicher Modul m; Rad 1 (klein) treibt Rad 2 (groß),
+# Übersetzung i = z2/z1 = 12/8 = 1,5 (ins Langsame)
+Z1, Z2, MODUL = 8, 12, 12.6
 
 
 def zahnrad(cx, cy, z, m, phase):
@@ -186,17 +226,21 @@ def zahnrad(cx, cy, z, m, phase):
 
 
 def mechanik_inhalt(farbe=CYAN):
-    """Großes und kleines Rad im Eingriff; ein Zahn des kleinen sitzt in einer Lücke des großen."""
+    """Großes und kleines Rad im Eingriff; ein Zahn des kleinen sitzt in einer Lücke des großen.
+
+    Hier c1/r1 = großes Rad (Z2, getrieben), c2/r2 = kleines Rad (Z1, treibend).
+    """
     m = MODUL
-    r1, r2 = m * Z1 / 2, m * Z2 / 2
+    zg, zk = Z2, Z1                # großes, kleines Rad
+    r1, r2 = m * zg / 2, m * zk / 2
     a = r1 + r2                    # Achsabstand = m (z1 + z2) / 2
     winkel = -28.0                 # Lage des kleinen Rads (Grad, oben rechts)
     c1 = (r1 + 0.8 * m, 0)
     c2 = (c1[0] + a * math.cos(math.radians(winkel)), c1[1] + a * math.sin(math.radians(winkel)))
-    phase1 = winkel + 180 / Z1     # großes Rad: Lücke zur Achslinie
+    phase1 = winkel + 180 / zg     # großes Rad: Lücke zur Achslinie
     phase2 = winkel + 180          # kleines Rad: Zahn zur Achslinie
-    d1, n1 = zahnrad(*c1, Z1, m, phase1)
-    d2, n2 = zahnrad(*c2, Z2, m, phase2)
+    d1, n1 = zahnrad(*c1, zg, m, phase1)
+    d2, n2 = zahnrad(*c2, zk, m, phase2)
     dy = -(c2[1] - r2 - 0.8 * m)
     t = [f'<g transform="translate(0 {f(dy)})">',
          f'<path d="{d1}" fill="{farbe}"/><path d="{d2}" fill="{farbe}"/>',
@@ -219,9 +263,9 @@ def logo(text, dy):
     ty = float(alt.group(1))
     text = text.replace(alt.group(0), obus_logo_gruppe(339.7, ty) + "\n")
     text = re.sub(r"<desc>.*?</desc>", (
-        f"<desc>Logo v06 ({DATUM}): zwei Seiten einer Medaille. Oben links Sport (Kettlebell mit "
+        f"<desc>Logo v07 ({DATUM}): zwei Seiten einer Medaille. Oben links Sport (Kettlebell mit "
         "Pulslinie für Kraft und Ausdauer, gekreuzte Stock und Klinge für Kali) in Basis auf Rot, "
-        "unten rechts Technik (Obus in Seitenansicht mit Stromabnehmer am Fahrdraht "
+        "unten rechts Technik (Obus in Seitenansicht, Fahrtrichtung rechts mit der Türseite, Stromabnehmer am Fahrdraht "
         "für den [Ort]er Obus und den Beruf Kfz-Mechatroniker, Roboterarm) in Cyan auf Basis. "
         "Diagonale 32,2 Grad durch die Bildmitte. Auf der Diagonale das Wort ROBOTER als Code: "
         "auf der roten Seite je Buchstabe der Hex-Wert (weiß), auf der dunklen der Binärwert in "
@@ -233,12 +277,16 @@ def logo(text, dy):
 # =============================================================== Plakette
 ROBOTER_DX, ROBOTER_DY = -848, 48   # Roboter-Gruppe in die Bahnschleife unten links
 OBUS_X = 972        # linke Kante des großen Obus (v05: Bus bei 1028, Front rechts)
+OBUS_S = 1.3
 SZENE_DY = 90          # Szene am Obus nach unten, damit die Fahrleitung Platz hat
+# v07: Obus wieder Front rechts; Figur, Wagen, Kabel und Maßstab gegenüber v06 an der
+# Mitte des Obus gespiegelt (x -> SPIEGEL - x), damit die Szene zum Obus passt
+SPIEGEL = 2 * OBUS_X + 340 * OBUS_S         # 2 × Mitte des Obus (1193)
 
 
 def plakette_obus():
     """Großer Obus als Umriss (Strich 2 wie bisher), Stange und Fahrdraht Strich 5 (= 6,5 px)."""
-    s = 1.3
+    s = OBUS_S
     umriss = ('<path d="M22 0H300Q340 0 340 44V98Q340 120 318 120H22Q0 120 0 98V22Q0 0 22 0Z"/>'
               '<rect x="20" y="20" width="46" height="40" rx="5"/><rect x="78" y="20" width="46" height="40" rx="5"/>'
               '<rect x="136" y="20" width="46" height="40" rx="5"/><rect x="194" y="20" width="46" height="40" rx="5"/>'
@@ -252,17 +300,23 @@ def plakette_obus():
             f'<line x1="{f(a[0])}" y1="{f(a[1])}" x2="{f(b[0])}" y2="{f(b[1])}" stroke-width="{st}"/>',
             f'<rect x="{f(b[0] - 12)}" y="{DRAHT_Y}" width="24" height="{f(st / 2 + 5)}" rx="2" fill="{CYAN}" stroke="none"/>',
             f'<line x1="{x0}" y1="{DRAHT_Y}" x2="{x1}" y2="{DRAHT_Y}" stroke-width="{st}"/>']
-    return (f'<g transform="translate({f(OBUS_X + 340 * s)} {92 + SZENE_DY}) scale({-s} {s})" fill="none" stroke="#00E5FF" '
+    return (f'<g transform="translate({f(OBUS_X)} {92 + SZENE_DY}) scale({s})" fill="none" stroke="#00E5FF" '
             f'stroke-width="2" stroke-opacity="0.9" stroke-linecap="round">'
             '<title>Obus: Umriss mit Stromabnehmer am Fahrdraht (Seitenansicht)</title>'
             + umriss + "".join(dach) + '</g>')
 
 
 def plakette_figur():
-    """Figur wie bisher (Ort, Größe), erhobene Hand zum Gruß wie bei Pioneer, daneben Laptop auf dem Werkstattwagen."""
+    """Figur wie bisher (Größe), erhobene Hand zum Gruß wie bei Pioneer, daneben Laptop auf dem Werkstattwagen.
+
+    Gezeichnet in den Koordinaten von v06 (Obus Front links), als Ganzes an der Obus-Mitte
+    gespiegelt. Der Laptop am Wagen ist von der Seite zu sehen (Bildschirm als Kante),
+    daher ohne Rechtecksignal.
+    """
     d = SZENE_DY
     y = lambda v: f(v + d)
-    fig = (f'<g><title>Figur grüßt mit erhobener Hand; daneben ein roter Laptop auf dem Werkstattwagen, Kabel zum Obus</title>'
+    fig = (f'<g transform="translate({f(SPIEGEL)} 0) scale(-1 1)">'
+           f'<title>Figur grüßt mit erhobener Hand; daneben ein roter Laptop auf dem Werkstattwagen, Kabel zum Obus</title>'
            f'<g fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">'
            f'<circle cx="1223.0" cy="{y(178.3)}" r="10.9" fill="#0B131E"/>'
            # Rumpf, Beine; Gruß-Arm (Oberarm zur Seite, Unterarm senkrecht); andere Hand am Wagen
@@ -290,15 +344,20 @@ def plakette_beruf():
     """Beruf-Gruppe als Dreieck rechts neben der Bahn: Diagnose oben, Datenbus unten links, Mechanik unten rechts."""
     mech, mb, mh = mechanik_inhalt()
     s = 0.5
+    # Datenbus (v07): größer (0,6 statt 0,5) und mit kräftigerem Strich (Leitung 7,8 px,
+    # Stich 6 px statt 4 und 3 px), damit er so schwer wirkt wie Laptop und Zahnradpaar;
+    # ohne SG-Beschriftung, die in Kali-Ziffergröße (19 px) nicht in die Kästen passt
+    sb = 0.6
+    bus = datenbus_inhalt(leitung=13, stich=10, punkt=10, luecke=20, beschriftung=False)
     return ('<g><title>Beruf: Kfz-Mechatroniker (Meister) — Diagnose, Datenbus, Mechanik</title>'
             f'<g transform="translate({f(1250 - 100 * s)} 448) scale({s})"><title>Diagnose</title>{diagnose_inhalt()}</g>'
-            f'<g transform="translate({f(1130 - 166 * s)} 595) scale({s})"><title>Datenbus</title>{datenbus_inhalt()}</g>'
+            f'<g transform="translate({f(1140 - 166 * sb)} {f(695 - 196 * sb)}) scale({sb})"><title>Datenbus</title>{bus}</g>'
             f'<g transform="translate({f(1368 - mb / 2 * s)} {f(695 - mh * s)}) scale({s})"><title>Mechanik</title>{mech}</g>'
             '</g>')
 
 
 def plakette(text, kleinform):
-    """v05-Plakette auf v06 bringen."""
+    """v05-Plakette auf v07 bringen."""
     # großer Bus -> Obus
     alt_bus = re.search(r'<g transform="translate\(1028 92\) scale\(1\.3\)".*?</g>\n', text, re.S)
     assert alt_bus
@@ -306,9 +365,13 @@ def plakette(text, kleinform):
     # Bodenlinie und Maßstabsleiste mit der Szene nach unten
     text = text.replace('<line x1="998" y1="284.4" x2="1500" y2="284.4"',
                         f'<line x1="{OBUS_X - 30}" y1="{f(284.4 + SZENE_DY)}" x2="{OBUS_X + 472}" y2="{f(284.4 + SZENE_DY)}"')
-    text = re.sub(r'(<line x1="11[678]\d\.\d" y1=")([\d.]+)(" x2="11[678]\d\.\d" y2=")([\d.]+)"',
-                  lambda m: f'{m.group(1)}{f(float(m.group(2)) + SZENE_DY)}{m.group(3)}{f(float(m.group(4)) + SZENE_DY)}"',
-                  text)
+    def massstab(m):
+        x1, y1, x2, y2 = (float(v) for v in m.groups())
+        return (f'<line x1="{f(SPIEGEL - x1)}" y1="{f(y1 + SZENE_DY)}" '
+                f'x2="{f(SPIEGEL - x2)}" y2="{f(y2 + SZENE_DY)}"')
+    text, n = re.subn(r'<line x1="(11[678]\d\.\d)" y1="([\d.]+)" x2="(11[678]\d\.\d)" y2="([\d.]+)"',
+                      massstab, text)
+    assert n == 3, n
     # Figur mit Stock und Schraubenschlüssel -> Figur mit Gruß, Laptop auf dem Wagen
     alt_fig = re.search(r'^<g><title>Figur in Grundstellung[^\n]*\n', text, re.M)
     assert alt_fig
@@ -345,27 +408,56 @@ def plakette(text, kleinform):
                         "C640.0 592.0 640.0 640.0 635.0 690.0 C630.0 740.0 618.0 790.0 628.0 830.0 "
                         "C638.0 870.0 660.0 895.0 700.0 905.0 C740.0 915.0 770.0 915.0 800.0 915.0")
     # Bahn: letztes Stück zur Figur, die jetzt tiefer steht
-    text = text.replace(
-        "C996.7 568.3 985.3 519.2 996.0 480.0 C1006.7 440.8 1022.2 414.9 1060.0 385.0 C1097.8 355.1 1195.8 314.5 1223.0 300.4",
+    # Ende bei der gespiegelten Figur (x 1223 -> 1163), gleiche Endrichtung wie v06
+    dx = SPIEGEL - 2 * 1223.0
+    alt_ende = "C996.7 568.3 985.3 519.2 996.0 480.0 C1006.7 440.8 1022.2 414.9 1060.0 385.0 C1097.8 355.1 1195.8 314.5 1223.0 300.4"
+    assert alt_ende in text
+    text = text.replace(alt_ende,
         f"C996.7 568.3 1005.0 505.0 1040.0 470.0 "
-        f"C1075.0 435.0 1195.8 {f(314.5 + SZENE_DY)} 1223.0 {f(300.4 + SZENE_DY)}")
-    text = text.replace('<path d="M1228.3 297.6L1212.9 315.8L1204.7 299.8Z"',
-                        f'<path d="M1228.3 {f(297.6 + SZENE_DY)}L1212.9 {f(315.8 + SZENE_DY)}L1204.7 {f(299.8 + SZENE_DY)}Z"')
+        f"C1075.0 435.0 {f(1195.8 + dx)} {f(314.5 + SZENE_DY)} {f(1223.0 + dx)} {f(300.4 + SZENE_DY)}")
+    alt_pfeil = '<path d="M1228.3 297.6L1212.9 315.8L1204.7 299.8Z"'
+    assert alt_pfeil in text
+    text = text.replace(alt_pfeil,
+                        f'<path d="M{f(1228.3 + dx)} {f(297.6 + SZENE_DY)}L{f(1212.9 + dx)} {f(315.8 + SZENE_DY)}'
+                        f'L{f(1204.7 + dx)} {f(299.8 + SZENE_DY)}Z"')
     text = re.sub(r"<desc>.*?</desc>", (
-        "<desc>Nach dem Muster der Pioneer-Plakette (1972), Stand v06 (" + DATUM + "). Unten rechts die "
+        "<desc>Nach dem Muster der Pioneer-Plakette (1972), Stand v07 (" + DATUM + "). Unten rechts die "
         "Einheit: ein Bit, zwei Kreise mit 0 und 1. Links das Kali Clock System als Karte. Oben rechts "
         "eine Figur vor einem Obus als Maßstab: sie grüßt mit erhobener Hand wie die Figur auf der "
         "Pioneer-Plakette; neben ihr ein roter Laptop auf dem Werkstattwagen, ein Kabel führt zum Obus. Der Obus "
-        "zeigt in der Seitenansicht einen Stromabnehmer am Fahrdraht. "
+        "fährt nach rechts und zeigt die Türseite; in der Seitenansicht ein Stromabnehmer am Fahrdraht. "
         "Unten links in der Bahnschleife die Roboter-Gruppe: Roboterarm und das Wort "
         "ROBOTER in Cyan, je Buchstabe links der Hex-Wert und rechts der Binärwert (0x52  R  0b0101.0010). "
-        "Rechts unter dem Obus die Beruf-Gruppe (Kfz-Mechatroniker, Meister) als Dreieck: oben Diagnose (Laptop), unten links der "
-        "Datenbus (CAN-Bus mit zwei Datenleitungen, Steuergeräte SG1 bis SG4), unten rechts die "
-        f"Mechanik (Zahnradpaar {Z1} und {Z2} Zähne, gleicher Modul). Eine freihändige Bahn führt vom Logo "
+        "Rechts unter dem Obus die Beruf-Gruppe (Kfz-Mechatroniker, Meister) als Dreieck: oben Diagnose (Laptop mit "
+        "Rechtecksignal), unten links der Datenbus (CAN-Bus mit zwei Datenleitungen, vier Steuergeräte), unten rechts die "
+        f"Mechanik (Zahnradpaar, das kleine Rad mit {Z1} Zähnen treibt das große mit {Z2}, gleicher Modul). Eine freihändige Bahn führt vom Logo "
         "unten links zur Figur am Obus, vorbei an Roboter, Kali, Sport und Beruf. Farbregel: Rot markiert je "
         "Gruppe das Gerät (Klinge, Kettlebell, Wand, Rad, Matte, Laptop der Diagnose, Laptop am Wagen), dünne rote Linien in "
         "Linienrot #EE4451; alles andere ist Cyan oder Weiß.</desc>"), text, flags=re.S)
     return text
+
+
+# =============================================================== Logo-Piktogramme einzeln
+# Gruppen des Logos (v05-Master, in v06/v07 unverändert) als eigene Dateien, für die
+# Kacheln in Styleguide und Präsentation. Farben wie im Logo: Kettlebell und Stock
+# und Klinge in Basis für roten Grund (die roten Teile trennen Flächen), Roboterarm
+# in Cyan für Basis. viewBox = Umriss der Form mit 7 Einheiten Rand.
+LOGO_PIKTOGRAMME = {
+    "kettlebell": ("Kraft &amp; Ausdauer", "Kettlebell", "4 -5 330 202",
+                   "Kettlebell mit Pulslinie in Basis, für roten Grund (Kraft und Ausdauer)."),
+    "stock-klinge": ("Stock &amp; Klinge", "Stock und Klinge", "1 -1 244 244",
+                     "Stock und Klinge gekreuzt in Basis, für roten Grund (Kali); die roten Kanten trennen Stock und Klinge."),
+    "roboterarm": ("Roboter", "Roboterarm", "21 10 186 207",
+                   "Knickarm mit Greifer in Cyan, für Basis (Robotik, AMR-Projekt)."),
+}
+
+
+def logo_piktogramm(svg, titel_logo):
+    """Inhalt der Logo-Gruppe mit dem Titel titel_logo, ohne Lage-Transformation."""
+    m = re.search(r'<g transform="translate\([\d.]+ [\d.]+\) scale\(1\.\d+\)"><title>'
+                  + re.escape(titel_logo) + r'</title>(.*?)</g>\n', svg, re.S)
+    assert m, titel_logo
+    return m.group(1)
 
 
 # =============================================================== Ausgabe
@@ -376,21 +468,26 @@ def main():
     # Piktogramme
     mech, mb, mh = mechanik_inhalt()
     pik = {
-        "obus": ("Obus", "Obus in Seitenansicht, Fahrtrichtung links wie im Logo: Wagenkasten, Fenster, "
-                 "Tür, zwei Räder; ein Stromabnehmer schräg nach hinten oben, Schleifschuh am Fahrdraht "
+        "obus": ("Obus", "Obus in Seitenansicht, Fahrtrichtung rechts wie im Logo: Türseite (im Rechtsverkehr "
+                 "rechts) zum Betrachter, Wagenkasten, Fenster, zwei Türen, zwei Räder; ein Stromabnehmer schräg nach "
+                 "hinten oben (links oben), Schleifschuh am Fahrdraht "
                  "(in der Seitenansicht decken sich beide Stangen und beide Drähte). Steht für den [Ort]er Obus und den Beruf.",
-                 f'<g transform="translate(340 0) scale(-1 1)">{obus_logo_inhalt()}</g>',
-                 "-14 -104 384 266"),
-        "diagnose": ("Diagnose", "Aufgeklappter Laptop: Die Fehlersuche beginnt am Laptop.",
+                 obus_logo_inhalt(), "-30 -104 384 266"),
+        "diagnose": ("Diagnose", "Aufgeklappter Laptop mit Rechtecksignal (drei Pulse, Cyan) wie am "
+                     "Oszilloskop: Die Fehlersuche beginnt am Laptop, gemessen wird das Signal.",
                      diagnose_inhalt(), "-28 -4 256 178"),
         "datenbus": ("Datenbus", "CAN-Bus mit zwei Datenleitungen (CAN-H, CAN-L); vier Steuergeräte "
                      "SG1 bis SG4 abwechselnd oben und unten, jedes mit zwei Stichleitungen an "
                      "beiden Datenleitungen.",
                      datenbus_inhalt(), "0 -4 332 200"),
-        "mechanik": ("Mechanik", f"Zahnradpaar im Eingriff, gleicher Modul: {Z1} und {Z2} Zähne, "
-                     f"Übersetzung i = {Z1}/{Z2} = {Z1 / Z2:.2f}".replace(".", ",") + ".",
+        "mechanik": ("Mechanik", f"Zahnradpaar im Eingriff, gleicher Modul: das kleine Rad (z1 = {Z1}) treibt das "
+                     f"große (z2 = {Z2}), Übersetzung i = z2/z1 = {Z2}/{Z1} = " + f"{Z2 / Z1:g}".replace(".", ",")
+                     + " (ins Langsame).",
                      mech, f"-4 -4 {f(mb + 8)} {f(mh + 8)}"),
     }
+    quadrat = git("master/logo-jan-quadrat.svg")
+    for name, (titel_logo, titel, vb, desc) in LOGO_PIKTOGRAMME.items():
+        pik[name] = (titel, desc, logo_piktogramm(quadrat, titel_logo), vb)
     for name, (titel, desc, inhalt, vb) in pik.items():
         (ziel / f"piktogramm-{name}.svg").write_text(piktogramm_svg(titel, desc, inhalt, vb), encoding="utf-8")
 

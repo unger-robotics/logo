@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="21 10 186 207">
+<title>Roboterarm</title>
+<desc>Knickarm mit Greifer in Cyan, für Basis (Robotik, AMR-Projekt).</desc>
+<rect x="28" y="184" width="114" height="26" rx="6" fill="#00E5FF"/><rect x="62" y="150" width="46" height="40" fill="#00E5FF"/><g stroke="#00E5FF" stroke-linecap="round" fill="none"><line x1="85" y1="140" x2="58" y2="62" stroke-width="28"/><line x1="58" y1="62" x2="146" y2="40" stroke-width="20"/><path d="M146 40H170M170 22V58M170 22H194M170 58H194" stroke-width="11" stroke-linejoin="round"/></g><circle cx="85" cy="140" r="26" fill="#00E5FF"/><circle cx="85" cy="140" r="9" fill="#0B131E"/><circle cx="58" cy="62" r="21" fill="#00E5FF"/><circle cx="58" cy="62" r="7" fill="#0B131E"/><circle cx="146" cy="40" r="14" fill="#00E5FF"/><circle cx="146" cy="40" r="5" fill="#0B131E"/>
+</svg>

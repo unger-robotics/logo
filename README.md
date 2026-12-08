@@ -1,6 +1,6 @@
 # logo3 — Logo „Bus. Roboter. Kraft & Ausdauer. Stock & Klinge.“
 
-Persönliches Logo, Stand v06 (07.12.2026): zwei Seiten einer Medaille,
+Persönliches Logo, Stand v07 (08.12.2026): zwei Seiten einer Medaille,
 oben links Sport auf Rot, unten rechts Technik auf Basis. Vier Piktogramme
 für Beruf, Robotik, Sport und Kampfkunst: Obus, Roboterarm, Kettlebell mit
 Pulslinie, Stock und Klinge. Für unter 160 px eine Kleinform ohne
@@ -14,9 +14,9 @@ keine Dark-Mode-Variante; einzige Variante ist die Kleinform.
 
 | Ordner       | Inhalt |
 |--------------|--------|
-| `master/`    | Logo-Master als SVG: `logo-jan-{quadrat,status,rund,rund-klein}.svg` (Quadrat 1080×1080 kreissicher, Hochformat 1080×1920, Kreisbeschnitt, Kleinform); PNG-Master daraus gerendert; `plakette-jan.svg`; `piktogramm-{obus,diagnose,datenbus,mechanik}.svg` |
+| `master/`    | Logo-Master als SVG: `logo-jan-{quadrat,status,rund,rund-klein}.svg` (Quadrat 1080×1080 kreissicher, Hochformat 1080×1920, Kreisbeschnitt, Kleinform); PNG-Master daraus gerendert; `plakette-jan.svg`; `piktogramm-{obus,kettlebell,stock-klinge,roboterarm,diagnose,datenbus,mechanik}.svg` |
 | `export/`    | Upload-Kopien der Master (GitHub, Google, Handy, WhatsApp), runde Logos mit transparentem Hintergrund (1080/512/256 px), Kleinform (256/128/64 px, PDF), `plakette-jan.png` |
-| `dokumente/` | Präsentation und Styleguide v06 (v05, v04, v02 als Historie), AMR-Farbdesign-Blatt |
+| `dokumente/` | Präsentation und Styleguide v07 (v06, v05, v04, v02 als Historie), AMR-Farbdesign-Blatt |
 | `notizen/`   | Farb-Doku mit Entscheidungslog (Quelle der Wahrheit) und weitere Notizen; PDFs baut `make` |
 | `latex/`     | Notiz-Pipeline (pandoc/XeLaTeX), übernommen aus `projekts/rc-servo-roboterarm` |
 | `skripte/`   | Generatoren: Obus und Beruf-Gruppe, Exporte, Kleinform, QR-Code, Styleguide und Präsentation |
@@ -41,8 +41,8 @@ keine Dark-Mode-Variante; einzige Variante ist die Kleinform.
 | Fonts      | JetBrains Mono (Code-Zeilen, Buchstaben Bold), Oswald (Plakette), beide SIL OFL |
 
 Details und Begründungen: `notizen/Design-Farben-Cover-Bus-Bot-Berg.md`,
-Konstruktion: `dokumente/logo-jan-styleguide-v06.pdf`, Überblick:
-`dokumente/logo-jan-praesentation-v06.pdf` (v05-, v04- und v02-PDFs als Historie).
+Konstruktion: `dokumente/logo-jan-styleguide-v07.pdf`, Überblick:
+`dokumente/logo-jan-praesentation-v07.pdf` (v06-, v05-, v04- und v02-PDFs als Historie).
 
 ## Bauen
 
@@ -52,7 +52,7 @@ make farbblatt   # latex/AMR-Dashboard-Farbdesign.tex -> dokumente/
 make clean       # erzeugte PDFs löschen
 skripte/.venv/bin/python skripte/obus_beruf.py master  # Obus, Plakette, Piktogramme (aus Tag v05-vor-obus)
 sh skripte/export.sh              # PNG/PDF-Exporte aus den Master-SVGs
-skripte/.venv/bin/python skripte/dokumente_v06.py  # Styleguide und Präsentation v06
+skripte/.venv/bin/python skripte/dokumente_v07.py  # Styleguide und Präsentation v07
 ```
 
 Python-Umgebung für `skripte/` einmalig anlegen:

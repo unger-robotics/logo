@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kleinform des Logos aus der runden Fassung ableiten (Logo v06, 07.12.2026).
+"""Kleinform des Logos aus der runden Fassung ableiten (Logo v07, 08.12.2026).
 
 master/logo-jan-rund.svg -> master/logo-jan-rund-klein.svg: gleicher
 Kreisbeschnitt, gleiche Flächen und Piktogramme, die Diagonale bleibt als Linie;
@@ -29,10 +29,10 @@ s, n = re.subn(r'<path id="[jk][^"]*" d="[^"]*"/>', "", s)
 assert n > 0 and "xlink:href" not in s, "Glyphen unvollständig entfernt"
 s = s.replace(' xmlns:xlink="http://www.w3.org/1999/xlink"', "")
 s = re.sub(r"<desc>.*?</desc>", (
-    "<desc>Logo v06, Kleinform (07.12.2026): Kreisbeschnitt wie die runde "
+    "<desc>Logo v07, Kleinform (08.12.2026): Kreisbeschnitt wie die runde "
     "Fassung, oben links Sport (Kettlebell mit Pulslinie, Stock und Klinge) in "
-    "Basis auf Rot, unten rechts Technik (Obus mit Stromabnehmerstangen an der "
-    "Fahrleitung, Roboterarm) in Cyan auf Basis, Diagonale 32,2 Grad als Linie. "
+    "Basis auf Rot, unten rechts Technik (Obus mit Fahrtrichtung rechts, ein "
+    "Stromabnehmer am Fahrdraht; Roboterarm) in Cyan auf Basis, Diagonale 32,2 Grad als Linie. "
     "Ohne Code-Streifen; für Größen unter 160 px oder 15 mm.</desc>"), s, flags=re.S)
 (ORDNER / "logo-jan-rund-klein.svg").write_text(s, encoding="utf-8")
 print(f"{ORDNER.name}/logo-jan-rund-klein.svg:", len(s), "Zeichen")

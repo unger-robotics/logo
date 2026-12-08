@@ -17,7 +17,8 @@
 --   4. Literaturverzeichnis: Absätze unter einer Überschrift „Literaturverzeichnis“,
 --      „Literatur“ oder „Quellen“ bekommen einen hängenden Einzug (AmrLiteratur).
 --   5. Inline-Code: Umbruchstellen ohne Trennstrich nach „/“ und „_“, bei mehr
---      als 20 Zeichen auch nach „-“ und „.“. Kurze Bezeichner (hallo.py) bleiben
+--      als 20 Zeichen auch nach „-“. Nie nach „.“: die Dateiendung stünde sonst
+--      allein am Zeilenanfang („logo.“ / „svg“). Kurze Bezeichner (hallo.py) bleiben
 --      ganz. Die Mono-Schrift trennt selbst nie (HyphenChar=None im Style).
 --      Nicht in Überschriften: \allowbreak hätte in Lesezeichen nichts zu suchen.
 
@@ -140,8 +141,7 @@ local function code(el)
   tex = tex:gsub("/", "/\\allowbreak{}")
   tex = tex:gsub("\\_", "\\_\\allowbreak{}")
   if lang then
-    tex = tex:gsub("%-", "-\\allowbreak{}")
-    tex = tex:gsub("%.", ".\\allowbreak{}")
+    tex = tex:gsub("%-", "-\\allowbreak{}")   -- nie nach „.“ (Dateiendung)
   end
   tex = tex:gsub("\1", "\\/")
   tex = tex:gsub("\\allowbreak{}}$", "}")   -- nicht hinter dem letzten Zeichen

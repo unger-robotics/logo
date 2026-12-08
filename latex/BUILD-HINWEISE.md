@@ -718,8 +718,10 @@ kein anderer Filter abdeckt:
    „Quellen“ oder „Quellenverzeichnis“ bekommen einen hängenden Einzug
    (`AmrLiteratur` im Style).
 5. **Inline-Code:** Umbruchstellen ohne Trennstrich nach `/` und `_`, bei mehr
-   als 20 Zeichen auch nach `-` und `.`. Kurze Bezeichner bleiben ganz. Nicht in
-   Überschriften (Lesezeichen).
+   als 20 Zeichen auch nach `-`. Kurze Bezeichner bleiben ganz. Nicht in
+   Überschriften (Lesezeichen). **Nie nach dem Punkt:** sonst steht die
+   Dateiendung allein am Zeilenanfang (`master/logo-jan-quadrat.` / `svg`,
+   gesehen in der Farb-Doku v06; geändert 08.12.2026 in `logo3`).
 
 Die Kopfzeile rechts zeigt den ersten Abschnitt, der auf der Seite beginnt
 (LaTeX-Standard `\rightmark`), sonst den laufenden. Unterabschnitte ändern sie
@@ -727,4 +729,6 @@ nicht.
 
 **Prüfen:** Titel erscheint auf Seite 1 einmal
 (`pdftotext -l 1 <notiz>.pdf - | grep -c '<Titelanfang>'`), Formeln stehen mit
-gleichem Abstand über und unter, Literatureinträge hängen ein.
+gleichem Abstand über und unter, Literatureinträge hängen ein. Keine Zeile beginnt
+mit einer Dateiendung: `pdftotext -layout <notiz>.pdf - | grep -nE '^ *(svg|png|pdf|md|py|tex|lua|sh)\b'`
+muss leer bleiben.

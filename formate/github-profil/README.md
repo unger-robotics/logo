@@ -14,7 +14,7 @@ Ich bin Kfz-Mechaniker für Obusse und Dieselbusse, Meister im Kraftfahrzeugtech
 
 1972 flog mit Pioneer 10 eine Metallplatte ins All. Sie zeigt ohne Worte, wer sie geschickt hat. Das hier ist meine:
 
-![Plakette: eine gestrichelte Bahn führt vom Logo unten links an Roboter, Kali, Sport und Beruf vorbei zu einer Figur vor einem Obus](bilder/plakette-jan.png)
+![Plakette: eine gestrichelte Bahn führt vom Logo unten links an Roboter, Kali, Sport und Beruf vorbei zu einer Figur neben einem Obus](bilder/plakette-jan.png)
 
 <details>
 <summary><b>Legende: der Bahn nach gelesen</b></summary>
@@ -26,7 +26,7 @@ Ich bin Kfz-Mechaniker für Obusse und Dieselbusse, Meister im Kraftfahrzeugtech
 | Kali | Filipino Martial Arts. Die Uhr gibt Richtungen an, 12 ist vorn. Daneben die Schrittarbeit: vorderes und hinteres Dreieck |
 | Sport | Kraft, Hindernislauf, Triathlon und in der Mitte Beweglichkeit |
 | Beruf | Diagnose am Laptop, Datenbus mit vier Steuergeräten, Mechanik. Das kleine Zahnrad hat 8 Zähne, das große 12: i = 12/8 = 1,5 |
-| Figur am Obus | Ziel und Maßstab: ein Obus, die Hand grüßt wie auf der Pioneer-Plakette |
+| Figur am Obus | Ziel und Maßstab: ein Obus, die Hand grüßt wie auf der Pioneer-Plakette. Der Laptop hängt über Tür 1 an der Diagnosebuchse am Fahrerplatz |
 | 0 und 1, unten rechts | die Einheit: ein Bit |
 
 Rot markiert auf der Plakette das Gerät jeder Gruppe, zum Beispiel Klinge, Kettlebell oder Laptop.

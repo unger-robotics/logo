@@ -18,7 +18,7 @@ Der Text dauert gut eine Minute. Jede Nummer ist ein Klick in `vorstellung.pdf`.
 4. **Kali:** Das ist Kampfkunst von den Philippinen, mit Stock und Klinge. Die Uhr sagt mir die Richtung, das Dreieck den Schritt.
 5. **Sport:** Dazu Kettlebell, Hindernislauf und Triathlon. In der Mitte sitzt die Beweglichkeit, ohne die der Rest nicht lange hält.
 6. **Beruf:** Ich bin Kfz-Mechaniker für Obusse und Dieselbusse, Meister im Kraftfahrzeugtechniker-Handwerk. Ich fange am Laptop an, gehe über den Datenbus zum Steuergerät und erst dann an die Mechanik. Messen statt raten.
-7. **Figur am Obus:** Und da stehe ich, vor dem Obus.
+7. **Figur am Obus:** Und da stehe ich, neben dem Obus. Der Laptop hängt an der Diagnosebuchse am Fahrerplatz.
 8. **Überblick:** Mein Ziel ist, beides zu verbinden: Fahrzeuge und Roboter.
 
 ## Kurzfassung für 20 Sekunden

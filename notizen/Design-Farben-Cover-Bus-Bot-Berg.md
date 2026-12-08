@@ -164,6 +164,7 @@ Status-Spruch (WhatsApp-Info, spiegelt das Logo Zeile für Zeile):
 | 08.12.2026 | v08: Beamer-Inhaltsfolie hell: Weiß, Text `#1A2430`, Titel Basis, Aufzählung `#007A99`, Fuß `#5C6E82` (Notiz-Farben); Titelfolie bleibt Rot, Vorstellung Basis | Inhalt auf Hell liest sich im Hörsaal besser; Kontrast auf Weiß 15,7:1, 4,95:1, 5,2:1 [eigene Rechnung, WCAG 2] |
 | 08.12.2026 | Kein Ortsbezug: [Ort] aus Texten, Mastern (Beschreibung) und den v08-PDFs entfernt; `dokumente/` nur noch v08, ältere PDFs und Generatoren nur in der Git-Historie | Logo und Profil ohne Wohnort; alte Fassungen werden nicht mehr gebraucht |
 | 08.12.2026 | Obus – Beruf überall „Kfz-Mechaniker für Obusse und Dieselbusse, Meister im Kraftfahrzeugtechniker-Handwerk“; ersetzt „Kfz-Mechatroniker (Meister)“ und „Kfz-Meister“ (in den v08-PDFs mit „—“, „–“ fehlt in deren Schrift) | Beruf: Kfz-Mechaniker in der Buswerkstatt eines Verkehrsbetriebs; Abschluss: Meistertitel im Kraftfahrzeugtechniker-Handwerk |
+| 08.12.2026 | Plakette v08: Figur mit Laptop am Wagen rechts neben die Front des Obus, Kabel durch Tür 1 zur Diagnosebuchse am Fahrerarbeitsplatz; Maßstab und Bahnende wandern mit (`FIGUR_DX` in `obus_beruf.py`) | die OBD-Buchse sitzt am Fahrerarbeitsplatz, nicht am Heck; neben der Front verdeckt die Szene den Obus nicht |
 
 Verworfene Farben: Ziegelrot `#A83028`, Slate `#111820`, Off-White
 `#F0EDE7`, Lime `#00FF66` (für das Logo verworfen, im Dashboard weiter
@@ -183,10 +184,11 @@ Logo:
   stehst in der Mitte, der Zeiger zeigt auf 12 = vorn. Daneben die
   Schrittarbeit als Koordinatensystem: vorderes Dreieck (Cyan), Querlinie
   (Weiß), hinteres Dreieck (Linienrot).
-- **Maßstab:** oben rechts eine Figur vor einem Obus (Umriss, Fahrtrichtung
-  rechts wie im Logo, ein Stromabnehmer am Fahrdraht). Die Figur grüßt mit
-  erhobener Hand wie bei Pioneer; links neben ihr ein roter Laptop auf dem
-  Werkstattwagen, ein Kabel führt zum Obus. Der Laptop am Wagen ist von der
+- **Maßstab:** oben rechts ein Obus (Umriss, Fahrtrichtung rechts wie im
+  Logo, ein Stromabnehmer am Fahrdraht), rechts neben seiner Front eine Figur.
+  Sie grüßt mit erhobener Hand wie bei Pioneer; links neben ihr ein roter
+  Laptop auf dem Werkstattwagen, ein Kabel führt durch Tür 1 zur
+  Diagnosebuchse (OBD) am Fahrerarbeitsplatz. Der Laptop am Wagen ist von der
   Seite zu sehen und bleibt ohne Signal.
 - **Beruf:** rechts unter dem Obus als Dreieck: oben Diagnose (Laptop Rot,
   Rechtecksignal Cyan), unten links Datenbus (CAN-Bus mit zwei
@@ -210,6 +212,6 @@ Logo:
   Styleguide.
 - **Bahn:** eine Freihandkurve vom Logo unten links (Medaille mit der
   Kleinform) um die Roboter-Gruppe, unter Kali durch, um die Sport-Gruppe
-  herum, an der Beruf-Gruppe vorbei zur Figur am Obus.
+  herum, an der Beruf-Gruppe vorbei zur Figur neben dem Obus.
 
 Künftige Änderungen am Logo hier eintragen.

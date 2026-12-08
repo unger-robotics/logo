@@ -283,6 +283,9 @@ SZENE_DY = 90          # Szene am Obus nach unten, damit die Fahrleitung Platz h
 # v07: Obus wieder Front rechts; Figur, Wagen, Kabel und Maßstab gegenüber v06 an der
 # Mitte des Obus gespiegelt (x -> SPIEGEL - x), damit die Szene zum Obus passt
 SPIEGEL = 2 * OBUS_X + 340 * OBUS_S         # 2 × Mitte des Obus (1193)
+# v08: Figur und Wagen rechts neben die Front (Obus frei), Kabel zur Diagnosebuchse
+# (OBD) am Fahrerarbeitsplatz bei Tür 1; Maßstab und Bahnende wandern mit
+FIGUR_DX = 331
 
 
 def plakette_obus():
@@ -316,8 +319,9 @@ def plakette_figur():
     """
     d = SZENE_DY
     y = lambda v: f(v + d)
-    fig = (f'<g transform="translate({f(SPIEGEL)} 0) scale(-1 1)">'
-           f'<title>Figur grüßt mit erhobener Hand; daneben ein roter Laptop auf dem Werkstattwagen, Kabel zum Obus</title>'
+    fig = (f'<g><title>Figur grüßt mit erhobener Hand; daneben ein roter Laptop auf dem Werkstattwagen, '
+           f'Kabel durch Tür 1 zur Diagnosebuchse am Fahrerarbeitsplatz</title>'
+           f'<g transform="translate({f(SPIEGEL + FIGUR_DX)} 0) scale(-1 1)">'
            f'<g fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">'
            f'<circle cx="1223.0" cy="{y(178.3)}" r="10.9" fill="#0B131E"/>'
            # Rumpf, Beine; Gruß-Arm (Oberarm zur Seite, Unterarm senkrecht); andere Hand am Wagen
@@ -325,8 +329,9 @@ def plakette_figur():
            f'M1223.0 {y(236.0)}L1243.3 {y(284.4)}M1223.0 {y(195.5)}L1203.0 {y(199.0)}L1199.0 {y(172.0)}'
            f'M1223.0 {y(195.5)}L1239.0 {y(210.0)}L1250.0 {y(226.0)}"/></g>'
            )
-    # Werkstattwagen mit Schubladen (Weiß wie die Figur, deckt den Obus-Umriss ab),
-    # darauf der Laptop von der Seite (Rot = Gerät); das Kabel läuft über das Hinterrad zur Flanke
+    # Werkstattwagen mit Schubladen (Weiß wie die Figur), darauf der Laptop von der Seite
+    # (Rot = Gerät); das Kabel (absolut gezeichnet) läuft über die Front zur Diagnosebuchse
+    # unter dem Fahrerfenster, zwischen Tür 1 und Front
     wagen = (f'<g fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">'
              f'<rect x="1251" y="{y(238)}" width="34" height="37" rx="2" fill="#0B131E"/>'
              f'<path d="M1251 {y(250.5)}H1285M1251 {y(262.5)}H1285M1264 {y(244.5)}H1272M1264 {y(256.5)}H1272'
@@ -334,11 +339,13 @@ def plakette_figur():
              f'<circle cx="1256" cy="{y(279.5)}" r="3.5" fill="#0B131E"/><circle cx="1280" cy="{y(279.5)}" r="3.5" fill="#0B131E"/></g>'
              f'<g fill="#C1121F"><rect x="1253" y="{y(231.5)}" width="31" height="6.5" rx="2"/>'
              f'<path d="M1277 {y(233)}L1282 {y(207)}L1288.5 {y(208.2)}L1283.5 {y(233.5)}Z"/></g>'
-             f'<path d="M1284 {y(231)}C1298 {y(231)} 1300 {y(206)} 1318 {y(204)}S1350 {y(208)} 1362 {y(206)}" '
-             f'fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round"/>'
-             f'<rect x="1361" y="{y(201.5)}" width="9" height="9" rx="1.5" fill="#00E5FF"/>'
              '</g>')
-    return fig + wagen
+    lx = SPIEGEL + FIGUR_DX - 1284          # linkes Ende des Laptops (absolut)
+    kabel = (f'<path d="M{f(lx)} {y(231)}C{f(lx - 12)} {y(231)} {f(lx - 16)} {y(214)} {f(lx - 30)} {y(210)}'
+             f'S{f(lx - 48)} {y(205)} {f(lx - 54)} {y(204)}" '
+             f'fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round"/>'
+             f'<rect x="{f(lx - 62)}" y="{y(199.5)}" width="9" height="9" rx="1.5" fill="#00E5FF"/>')
+    return fig + wagen + kabel + '</g>'
 
 
 def plakette_beruf():
@@ -365,11 +372,11 @@ def plakette(text, kleinform):
     text = text.replace(alt_bus.group(0), plakette_obus() + "\n")
     # Bodenlinie und Maßstabsleiste mit der Szene nach unten
     text = text.replace('<line x1="998" y1="284.4" x2="1500" y2="284.4"',
-                        f'<line x1="{OBUS_X - 30}" y1="{f(284.4 + SZENE_DY)}" x2="{OBUS_X + 472}" y2="{f(284.4 + SZENE_DY)}"')
+                        f'<line x1="{OBUS_X - 30}" y1="{f(284.4 + SZENE_DY)}" x2="{OBUS_X + 590}" y2="{f(284.4 + SZENE_DY)}"')
     def massstab(m):
         x1, y1, x2, y2 = (float(v) for v in m.groups())
-        return (f'<line x1="{f(SPIEGEL - x1)}" y1="{f(y1 + SZENE_DY)}" '
-                f'x2="{f(SPIEGEL - x2)}" y2="{f(y2 + SZENE_DY)}"')
+        return (f'<line x1="{f(SPIEGEL + FIGUR_DX - x1)}" y1="{f(y1 + SZENE_DY)}" '
+                f'x2="{f(SPIEGEL + FIGUR_DX - x2)}" y2="{f(y2 + SZENE_DY)}"')
     text, n = re.subn(r'<line x1="(11[678]\d\.\d)" y1="([\d.]+)" x2="(11[678]\d\.\d)" y2="([\d.]+)"',
                       massstab, text)
     assert n == 3, n
@@ -410,12 +417,12 @@ def plakette(text, kleinform):
                         "C638.0 870.0 660.0 895.0 700.0 905.0 C740.0 915.0 770.0 915.0 800.0 915.0")
     # Bahn: letztes Stück zur Figur, die jetzt tiefer steht
     # Ende bei der gespiegelten Figur (x 1223 -> 1163), gleiche Endrichtung wie v06
-    dx = SPIEGEL - 2 * 1223.0
+    dx = SPIEGEL - 2 * 1223.0 + FIGUR_DX
     alt_ende = "C996.7 568.3 985.3 519.2 996.0 480.0 C1006.7 440.8 1022.2 414.9 1060.0 385.0 C1097.8 355.1 1195.8 314.5 1223.0 300.4"
     assert alt_ende in text
     text = text.replace(alt_ende,
         f"C996.7 568.3 1005.0 505.0 1040.0 470.0 "
-        f"C1075.0 435.0 {f(1195.8 + dx)} {f(314.5 + SZENE_DY)} {f(1223.0 + dx)} {f(300.4 + SZENE_DY)}")
+        f"C1110.0 415.0 {f(1223.0 + dx - 54.4)} {f(300.4 + SZENE_DY + 28.2)} {f(1223.0 + dx)} {f(300.4 + SZENE_DY)}")
     alt_pfeil = '<path d="M1228.3 297.6L1212.9 315.8L1204.7 299.8Z"'
     assert alt_pfeil in text
     text = text.replace(alt_pfeil,
@@ -424,15 +431,16 @@ def plakette(text, kleinform):
     text = re.sub(r"<desc>.*?</desc>", (
         "<desc>Nach dem Muster der Pioneer-Plakette (1972), Stand v08 (" + DATUM + "). Unten rechts die "
         "Einheit: ein Bit, zwei Kreise mit 0 und 1. Links das Kali Clock System als Karte. Oben rechts "
-        "eine Figur vor einem Obus als Maßstab: sie grüßt mit erhobener Hand wie die Figur auf der "
-        "Pioneer-Plakette; neben ihr ein roter Laptop auf dem Werkstattwagen, ein Kabel führt zum Obus. Der Obus "
+        "ein Obus und rechts neben seiner Front eine Figur als Maßstab: sie grüßt mit erhobener Hand wie die Figur auf der "
+        "Pioneer-Plakette; neben ihr ein roter Laptop auf dem Werkstattwagen, ein Kabel führt durch Tür 1 zur "
+        "Diagnosebuchse (OBD) am Fahrerarbeitsplatz. Der Obus "
         "fährt nach rechts und zeigt die Türseite; in der Seitenansicht ein Stromabnehmer am Fahrdraht. "
         "Unten links in der Bahnschleife die Roboter-Gruppe: Roboterarm und das Wort "
         "ROBOTER in Cyan, je Buchstabe links der Hex-Wert und rechts der Binärwert (0x52  R  0b0101.0010). "
         "Rechts unter dem Obus die Beruf-Gruppe (Kfz-Mechaniker für Obusse und Dieselbusse, Meister im Kraftfahrzeugtechniker-Handwerk) als Dreieck: oben Diagnose (Laptop mit "
         "Rechtecksignal), unten links der Datenbus (CAN-Bus mit zwei Datenleitungen, vier Steuergeräte), unten rechts die "
         f"Mechanik (Zahnradpaar, das kleine Rad mit {Z1} Zähnen treibt das große mit {Z2}, gleicher Modul). Eine freihändige Bahn führt vom Logo "
-        "unten links zur Figur am Obus, vorbei an Roboter, Kali, Sport und Beruf. Farbregel: Rot markiert je "
+        "unten links zur Figur neben dem Obus, vorbei an Roboter, Kali, Sport und Beruf. Farbregel: Rot markiert je "
         "Gruppe das Gerät (Klinge, Kettlebell, Wand, Rad, Matte, Laptop der Diagnose, Laptop am Wagen), dünne rote Linien in "
         "Linienrot #EE4451; alles andere ist Cyan oder Weiß.</desc>"), text, flags=re.S)
     return text

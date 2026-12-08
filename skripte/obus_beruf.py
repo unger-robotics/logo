@@ -267,7 +267,7 @@ def logo(text, dy):
         f"<desc>Logo v07 ({DATUM}): zwei Seiten einer Medaille. Oben links Sport (Kettlebell mit "
         "Pulslinie für Kraft und Ausdauer, gekreuzte Stock und Klinge für Kali) in Basis auf Rot, "
         "unten rechts Technik (Obus in Seitenansicht, Fahrtrichtung rechts mit der Türseite, Stromabnehmer am Fahrdraht "
-        "für den [Ort]er Obus und den Beruf Kfz-Mechatroniker, Roboterarm) in Cyan auf Basis. "
+        "für den Obus und den Beruf Kfz-Mechatroniker, Roboterarm) in Cyan auf Basis. "
         "Diagonale 32,2 Grad durch die Bildmitte. Auf der Diagonale das Wort ROBOTER als Code: "
         "auf der roten Seite je Buchstabe der Hex-Wert (weiß), auf der dunklen der Binärwert in "
         "Terminal-Grün und darunter der Buchstabe in Linienrot #EE4451 (JetBrains Mono Bold), "
@@ -472,7 +472,7 @@ def main():
         "obus": ("Obus", "Obus in Seitenansicht, Fahrtrichtung rechts wie im Logo: Türseite (im Rechtsverkehr "
                  "rechts) zum Betrachter, Wagenkasten, Fenster, zwei Türen, zwei Räder; ein Stromabnehmer schräg nach "
                  "hinten oben (links oben), Schleifschuh am Fahrdraht "
-                 "(in der Seitenansicht decken sich beide Stangen und beide Drähte). Steht für den [Ort]er Obus und den Beruf.",
+                 "(in der Seitenansicht decken sich beide Stangen und beide Drähte). Steht für den Obus und den Beruf.",
                  obus_logo_inhalt(), "-30 -104 384 266"),
         "diagnose": ("Diagnose", "Aufgeklappter Laptop mit Rechtecksignal (drei Pulse, Cyan) wie am "
                      "Oszilloskop: Die Fehlersuche beginnt am Laptop, gemessen wird das Signal.",

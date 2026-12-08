@@ -17,10 +17,10 @@ keine Dark-Mode-Variante; einzige Varianten sind Kleinform und Favicon.
 | `master/`    | Logo-Master als SVG: `logo-jan-{quadrat,status,rund,rund-klein,favicon}.svg` (Quadrat 1080×1080 kreissicher, Hochformat 1080×1920, Kreisbeschnitt, Kleinform, Favicon); PNG-Master daraus gerendert; `plakette-jan.svg`; `piktogramm-{obus,kettlebell,stock-klinge,roboterarm,diagnose,datenbus,mechanik}.svg` |
 | `export/`    | Upload-Kopien der Master (GitHub, Google, Handy, WhatsApp), runde Logos mit transparentem Hintergrund (1080/512/256 px), Kleinform (256/128/64 px, PDF), Favicon (48/32/16 px), `plakette-jan.png` |
 | `formate/`   | Titelflächen für Beamer, GitHub, Website und Deckblatt; Plakette als Schild, im GitHub-Profil und als Vorstellung (`LIESMICH.md`) |
-| `dokumente/` | Präsentation und Styleguide v08 (v07, v06, v05, v04, v02 als Historie), AMR-Farbdesign-Blatt |
+| `dokumente/` | Präsentation und Styleguide v08 (ältere Fassungen nur in der Git-Historie), AMR-Farbdesign-Blatt |
 | `notizen/`   | Farb-Doku mit Entscheidungslog (Quelle der Wahrheit) und weitere Notizen; PDFs baut `make` |
 | `latex/`     | Notiz-Pipeline (pandoc/XeLaTeX), übernommen aus `projekts/rc-servo-roboterarm` |
-| `skripte/`   | Generatoren: Obus und Beruf-Gruppe, Exporte, Kleinform, QR-Code, Styleguide und Präsentation |
+| `skripte/`   | Generatoren: Obus und Beruf-Gruppe, Exporte, Kleinform, QR-Code |
 
 ## Verwenden
 
@@ -45,7 +45,7 @@ keine Dark-Mode-Variante; einzige Varianten sind Kleinform und Favicon.
 
 Details und Begründungen: `notizen/Design-Farben-Cover-Bus-Bot-Berg.md`,
 Konstruktion: `dokumente/logo-jan-styleguide-v08.pdf`, Überblick:
-`dokumente/logo-jan-praesentation-v08.pdf` (v07-, v06-, v05-, v04- und v02-PDFs als Historie).
+`dokumente/logo-jan-praesentation-v08.pdf`.
 
 ## Bauen
 
@@ -55,11 +55,9 @@ make farbblatt   # latex/AMR-Dashboard-Farbdesign.tex -> dokumente/
 make clean       # erzeugte PDFs löschen
 skripte/.venv/bin/python skripte/obus_beruf.py master  # Obus, Plakette, Piktogramme (aus Tag v05-vor-obus)
 sh skripte/export.sh              # PNG/PDF-Exporte aus den Master-SVGs
-skripte/.venv/bin/python skripte/dokumente_v07.py  # Styleguide und Präsentation v07 (v08 noch ohne Generator)
 ```
 
 Python-Umgebung für `skripte/` einmalig anlegen:
 `python3 -m venv skripte/.venv && skripte/.venv/bin/pip install -r skripte/requirements.txt`
 
-Der Slug `bus-bot-berg` und der Tippfehler `preasentation` (bis v04) sind
-historisch und bleiben absichtlich.
+Der Slug `bus-bot-berg` ist historisch und bleibt absichtlich.

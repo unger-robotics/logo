@@ -6,14 +6,15 @@
 % Eigener Pfad möglich, z. B. Path=../latex/fonts/
 \setsansfont{Oswald-Regular.ttf}[Path=fonts/,WordSpace=1.1]
 \setmonofont{JetBrainsMono-Regular.ttf}[Path=fonts/]
+% Inhaltsfolien hell, Farben wie in den Notizen (latex/amr-notes-style.tex)
 \definecolor{basis}{HTML}{0B131E}
-\definecolor{cyan2}{HTML}{00E5FF}
-\definecolor{txt}{HTML}{E6EEF5}
-\definecolor{mut}{HTML}{AABFD3}
+\definecolor{akzent}{HTML}{007A99}
+\definecolor{txt}{HTML}{1A2430}
+\definecolor{mut}{HTML}{5C6E82}
 \setbeamertemplate{navigation symbols}{}
-\setbeamercolor{normal text}{fg=txt,bg=basis}
-\setbeamercolor{frametitle}{fg=white}
-\setbeamercolor{itemize item}{fg=cyan2}
+\setbeamercolor{normal text}{fg=txt,bg=white}
+\setbeamercolor{frametitle}{fg=basis}
+\setbeamercolor{itemize item}{fg=akzent}
 \setbeamerfont{frametitle}{size=\LARGE}
 \setbeamertemplate{itemize item}{--}
 \setbeamersize{text margin left=8mm,text margin right=8mm}
@@ -42,7 +43,7 @@
 \end{tikzpicture}
 \end{frame}
 
-% Inhaltsfolien
+% Inhaltsfolien: dunkler Text auf Weiß
 \grund{hintergrund-inhalt.pdf}
 \begin{frame}{Überschrift der Folie}
 \ttfamily\small

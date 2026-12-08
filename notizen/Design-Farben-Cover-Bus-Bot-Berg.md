@@ -161,6 +161,7 @@ Status-Spruch (WhatsApp-Info, spiegelt das Logo Zeile für Zeile):
 | 08.12.2026 | v08: Favicon `logo-jan-favicon.svg` nur mit Kettlebell und Obus, unter 48 px | vier Piktogramme verschwimmen bei 16 px; eine Form je Seite. Obus vereinfacht, ohne Türen |
 | 08.12.2026 | v08: Titelflächen für Beamer 16:9, GitHub, Website und Deckblatt in `formate/` | Aufbau wie die Titelseite des Styleguides: Titel weiß auf Rot, Medaille auf Basis |
 | 08.12.2026 | v08: Plakette mit neuer Medaille, als Schild 320 × 200 mm, im GitHub-Profil und als Vorstellungsfolie | die Plakette hatte bisher keinen Einsatz |
+| 08.12.2026 | v08: Beamer-Inhaltsfolie hell: Weiß, Text `#1A2430`, Titel Basis, Aufzählung `#007A99`, Fuß `#5C6E82` (Notiz-Farben); Titelfolie bleibt Rot, Vorstellung Basis | Inhalt auf Hell liest sich im Hörsaal besser; Kontrast auf Weiß 15,7:1, 4,95:1, 5,2:1 [eigene Rechnung, WCAG 2] |
 
 Verworfene Farben: Ziegelrot `#A83028`, Slate `#111820`, Off-White
 `#F0EDE7`, Lime `#00FF66` (für das Logo verworfen, im Dashboard weiter

@@ -267,7 +267,7 @@ def logo(text, dy):
         f"<desc>Logo v07 ({DATUM}): zwei Seiten einer Medaille. Oben links Sport (Kettlebell mit "
         "Pulslinie für Kraft und Ausdauer, gekreuzte Stock und Klinge für Kali) in Basis auf Rot, "
         "unten rechts Technik (Obus in Seitenansicht, Fahrtrichtung rechts mit der Türseite, Stromabnehmer am Fahrdraht "
-        "für den Obus und den Beruf Kfz-Mechatroniker, Roboterarm) in Cyan auf Basis. "
+        "für den Obus und den Beruf Meister im Kraftfahrzeugtechniker-Handwerk, Roboterarm) in Cyan auf Basis. "
         "Diagonale 32,2 Grad durch die Bildmitte. Auf der Diagonale das Wort ROBOTER als Code: "
         "auf der roten Seite je Buchstabe der Hex-Wert (weiß), auf der dunklen der Binärwert in "
         "Terminal-Grün und darunter der Buchstabe in Linienrot #EE4451 (JetBrains Mono Bold), "
@@ -350,7 +350,7 @@ def plakette_beruf():
     # ohne SG-Beschriftung, die in Kali-Ziffergröße (19 px) nicht in die Kästen passt
     sb = 0.6
     bus = datenbus_inhalt(leitung=13, stich=10, punkt=10, luecke=20, beschriftung=False)
-    return ('<g><title>Beruf: Kfz-Mechatroniker (Meister) — Diagnose, Datenbus, Mechanik</title>'
+    return ('<g><title>Beruf: Meister im Kraftfahrzeugtechniker-Handwerk — Diagnose, Datenbus, Mechanik</title>'
             f'<g transform="translate({f(1250 - 100 * s)} 448) scale({s})"><title>Diagnose</title>{diagnose_inhalt()}</g>'
             f'<g transform="translate({f(1140 - 166 * sb)} {f(695 - 196 * sb)}) scale({sb})"><title>Datenbus</title>{bus}</g>'
             f'<g transform="translate({f(1368 - mb / 2 * s)} {f(695 - mh * s)}) scale({s})"><title>Mechanik</title>{mech}</g>'
@@ -429,7 +429,7 @@ def plakette(text, kleinform):
         "fährt nach rechts und zeigt die Türseite; in der Seitenansicht ein Stromabnehmer am Fahrdraht. "
         "Unten links in der Bahnschleife die Roboter-Gruppe: Roboterarm und das Wort "
         "ROBOTER in Cyan, je Buchstabe links der Hex-Wert und rechts der Binärwert (0x52  R  0b0101.0010). "
-        "Rechts unter dem Obus die Beruf-Gruppe (Kfz-Mechatroniker, Meister) als Dreieck: oben Diagnose (Laptop mit "
+        "Rechts unter dem Obus die Beruf-Gruppe (Meister im Kraftfahrzeugtechniker-Handwerk) als Dreieck: oben Diagnose (Laptop mit "
         "Rechtecksignal), unten links der Datenbus (CAN-Bus mit zwei Datenleitungen, vier Steuergeräte), unten rechts die "
         f"Mechanik (Zahnradpaar, das kleine Rad mit {Z1} Zähnen treibt das große mit {Z2}, gleicher Modul). Eine freihändige Bahn führt vom Logo "
         "unten links zur Figur am Obus, vorbei an Roboter, Kali, Sport und Beruf. Farbregel: Rot markiert je "

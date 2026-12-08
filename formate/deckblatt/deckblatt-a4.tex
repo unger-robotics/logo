@@ -1,0 +1,27 @@
+% Deckblatt A4 im Logo-Design v07 -- bauen mit: latexmk -xelatex deckblatt-a4.tex
+\documentclass[a4paper]{article}
+\usepackage[margin=0mm]{geometry}
+\usepackage{fontspec,tikz,graphicx}
+\usepackage{babel}\babelprovide[import,main]{ngerman}
+\setmainfont{Oswald-Regular.ttf}[Path=fonts/,WordSpace=1.1]
+\setmonofont{JetBrainsMono-Regular.ttf}[Path=fonts/]
+\pagestyle{empty}
+
+% ---- hier ausfüllen ----
+\newcommand{\Titel}{Titel der Arbeit}
+\newcommand{\Untertitel}{Untertitel}
+\newcommand{\Autor}{Jan Unger}
+\newcommand{\Datum}{\today}
+% ------------------------
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0] at (current page.center) {\includegraphics[width=211mm,height=298mm]{hintergrund-a4.pdf}};
+  \node[anchor=north west,inner sep=0,text=white,text width=150mm,align=flush left]
+    at ([xshift=20mm,yshift=-28mm]current page.north west)
+    {{\fontsize{42}{50}\selectfont\Titel\par}\vspace{4mm}
+     {\fontsize{19}{25}\selectfont\Untertitel\par}};
+  \node[anchor=south west,inner sep=0,text=white,align=flush left,font=\ttfamily\fontsize{11}{15}\selectfont]
+    at ([xshift=20mm,yshift=15mm]current page.south west) {\Autor\ – \Datum};
+\end{tikzpicture}
+\end{document}

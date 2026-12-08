@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Obus und Beruf-Gruppe (Logo und Plakette v07).
+"""Obus und Beruf-Gruppe (Logo v07, Plakette v08).
 
-Erzeugt aus den v05-Mastern (Git-Tag v05-vor-obus) die v07-Fassungen:
+Erzeugt aus den v05-Mastern (Git-Tag v05-vor-obus) das Logo v07 und die Plakette v08
+(v08 = v07 mit der neuen Kleinform in der Medaille):
 
 - Piktogramme als eigene SVG-Dateien: Obus, Diagnose, Datenbus, Mechanik und die
   drei weiteren Logo-Piktogramme Kettlebell, Stock und Klinge, Roboterarm
@@ -357,7 +358,7 @@ def plakette_beruf():
 
 
 def plakette(text, kleinform):
-    """v05-Plakette auf v07 bringen."""
+    """v05-Plakette auf v08 bringen."""
     # großer Bus -> Obus
     alt_bus = re.search(r'<g transform="translate\(1028 92\) scale\(1\.3\)".*?</g>\n', text, re.S)
     assert alt_bus
@@ -383,11 +384,11 @@ def plakette(text, kleinform):
     # Medaille: Kleinform des neuen Logos statt nur Rot und Basis
     alt_med = re.search(r'^<g clip-path="url\(#med\)">[^\n]*\n', text, re.M)
     assert alt_med
-    innen = re.search(r"<defs>(.*?)</defs>\n(<g clip-path.*</g>)</svg>", kleinform, re.S)
-    defs, inhalt = innen.group(1).replace('id="kreis"', 'id="kreis-med"'), innen.group(2).replace("#kreis", "#kreis-med")
+    innen = re.search(r"</desc>\n(<g>.*</g>)</svg>", kleinform, re.S)
+    assert innen, "Kleinform nicht erkannt (skripte/kleinform.py)"
     text = text.replace(alt_med.group(0),
-                        f'<svg x="72" y="867" width="76" height="76" viewBox="0 0 1080 1080"><title>Logo-Medaille (Kleinform)</title>'
-                        f'<defs>{defs}</defs>{inhalt}</svg>\n')
+                        f'<svg x="72" y="867" width="76" height="76" viewBox="0 0 1080 1080"><title>Logo-Medaille (Kleinform v08)</title>'
+                        f'{innen.group(1)}</svg>\n')
     # Roboter-Gruppe (Arm und ROBOTER-Tabelle) unverändert in die Bahnschleife unten links
     zeilen = re.findall(r'^(?:<path [^\n]*transform="translate\((?:1170\.0|1248\.0|1288\.8) [^\n]*'
                         r'|<g transform="translate\(1025\.0 587\.0\) scale\(0\.6\)">[^\n]*)\n', text, re.M)
@@ -421,7 +422,7 @@ def plakette(text, kleinform):
                         f'<path d="M{f(1228.3 + dx)} {f(297.6 + SZENE_DY)}L{f(1212.9 + dx)} {f(315.8 + SZENE_DY)}'
                         f'L{f(1204.7 + dx)} {f(299.8 + SZENE_DY)}Z"')
     text = re.sub(r"<desc>.*?</desc>", (
-        "<desc>Nach dem Muster der Pioneer-Plakette (1972), Stand v07 (" + DATUM + "). Unten rechts die "
+        "<desc>Nach dem Muster der Pioneer-Plakette (1972), Stand v08 (" + DATUM + "). Unten rechts die "
         "Einheit: ein Bit, zwei Kreise mit 0 und 1. Links das Kali Clock System als Karte. Oben rechts "
         "eine Figur vor einem Obus als Maßstab: sie grüßt mit erhobener Hand wie die Figur auf der "
         "Pioneer-Plakette; neben ihr ein roter Laptop auf dem Werkstattwagen, ein Kabel führt zum Obus. Der Obus "

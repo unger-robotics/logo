@@ -2,7 +2,7 @@
 title: Design-Farben — Cover/Logo „Bus. Roboter. Kraft & Ausdauer. Stock & Klinge.“
 type: referenz
 projekt: cover-bus-bot-berg
-geändert: 2026-12-08 (Logo und Plakette v07 — Obus fährt nach rechts, Diagnose mit Rechtecksignal; ausführliche Fassung der Farb-Doku im ersten Git-Commit)
+geändert: 2026-12-08 (v08 — Kleinform mit größeren Piktogrammen, Favicon, Titelflächen; großes Logo weiter v07; ausführliche Fassung der Farb-Doku im ersten Git-Commit)
 tags: [design, farben, cover, logo, whatsapp, github]
 quellen:
   - AMR-Dashboard Design-Tokens
@@ -13,10 +13,11 @@ quellen:
 
 # Design-Farben — Cover/Logo „Bus. Roboter. Kraft & Ausdauer. Stock & Klinge.“
 
-Stand v07 (08.12.2026). Master sind die Vektordateien
+Stand v08 (08.12.2026), das große Logo bleibt v07. Master sind die Vektordateien
 `master/logo-jan-quadrat.svg` (1080×1080, kreissicher, Schutzzone r=505),
 `master/logo-jan-status.svg` (1080×1920), `master/logo-jan-rund.svg`
-(Kreisbeschnitt) und die Kleinform `master/logo-jan-rund-klein.svg`. Die PNG-Master
+(Kreisbeschnitt), die Kleinform `master/logo-jan-rund-klein.svg` und das
+Favicon `master/logo-jan-favicon.svg`. Die PNG-Master
 `master/cover-bus-bot-berg-final-{quadrat,status}.png` sind daraus gerendert.
 Einsatz als allgemeines Logo (GitHub, Google-Konto, Handy-Kontakt, WhatsApp).
 Eigenständig daneben: `master/plakette-jan.svg` (siehe Plakette). Alle
@@ -98,16 +99,18 @@ ein Rot `amrred` = `#C1121F` für Tags und Gefahr-Kästen; Code-Farben
 ## Plattform-Regel
 
 Überall dieselbe Datei — nie neu zuschneiden, nie umfärben, keine
-Dark-Mode-Variante. Nur die Kleinform, sonst keine Varianten. Mit v07
-Profilbilder neu hochladen (Obus fährt nach rechts).
+Dark-Mode-Variante. Nur Kleinform und Favicon, sonst keine Varianten. Mit v07
+Profilbilder neu hochladen (Obus fährt nach rechts); v08 ändert sie nicht.
 
 | Einsatz                                              | Datei                                        |
 |------------------------------------------------------|----------------------------------------------|
 | GitHub, Google-Konto, Handy-Kontakt, WhatsApp-Profil | `export/logo-jan-{github,google,handy-kontakt,whatsapp-profil}.png` |
 | WhatsApp-Status/Story                                | `export/logo-jan-whatsapp-status.png`        |
 | ohne Kreisbeschnitt (Website, Signatur, Doku)        | `export/logo-jan-rund-{1080,512,256}.png`    |
-| unter 160 px oder 15 mm (Notizkopf, Favicon)         | `export/logo-jan-rund-klein-{256,128,64}.png`, `export/logo-jan-rund-klein.pdf` |
-| Druck, beliebige Größe                               | `master/logo-jan-{quadrat,status,rund,rund-klein}.svg` |
+| unter 160 px oder 15 mm (Notizkopf)                  | `export/logo-jan-rund-klein-{256,128,64}.png`, `export/logo-jan-rund-klein.pdf` |
+| unter 48 px (Browser-Tab)                            | `export/logo-jan-favicon-{48,32,16}.png`, Website-Satz in `formate/website/` |
+| Beamer, GitHub, Website, Deckblatt, Schild, Vorstellung | `formate/`, Übersicht in `formate/LIESMICH.md` |
+| Druck, beliebige Größe                               | `master/logo-jan-{quadrat,status,rund,rund-klein,favicon}.svg` |
 
 Lesbarkeit [messung: Render]: alle vier Piktogramme bis etwa 64 px Kreis
 unterscheidbar, auch im Notiz-Kopf (10,6 mm, dort die Kleinform); Stromabnehmer
@@ -154,6 +157,10 @@ Status-Spruch (WhatsApp-Info, spiegelt das Logo Zeile für Zeile):
 | 08.12.2026 | v07: Diagnose-Laptop mit Rechtecksignal (drei Pulse, Cyan, Strich 6); ersetzt „Diagnose nur Laptop“ | leerer Bildschirm las sich als „Computer“; Cyan und dünn nach Testansicht (Entwurf in Code-Grün) |
 | 08.12.2026 | v07: Übersetzung als i = z2/z1, das kleine Rad (z1 = 8) treibt das große (z2 = 12), i = 1,5 | übliche Notation mit Rad 1 als treibendem Rad; Zeichnung unverändert |
 | 08.12.2026 | v07: Datenbus in der Plakette größer, Strich kräftiger, ohne SG-Beschriftung | wirkte leichter als Laptop und Zahnräder; Beschriftung in Kali-Ziffergröße passte nicht in die Kästen |
+| 08.12.2026 | v08: Kleinform mit größeren Piktogrammen (Kettlebell mit Puls, Stock und Klinge +32 %, Obus +30 %, Roboterarm +36 %); ersetzt die Kleinform v05/v07 | der Platz des Code-Streifens war ungenutzt; bei 32 px klarer [messung: Render] |
+| 08.12.2026 | v08: Favicon `logo-jan-favicon.svg` nur mit Kettlebell und Obus, unter 48 px | vier Piktogramme verschwimmen bei 16 px; eine Form je Seite. Obus vereinfacht, ohne Türen |
+| 08.12.2026 | v08: Titelflächen für Beamer 16:9, GitHub, Website und Deckblatt in `formate/` | Aufbau wie die Titelseite des Styleguides: Titel weiß auf Rot, Medaille auf Basis |
+| 08.12.2026 | v08: Plakette mit neuer Medaille, als Schild 320 × 200 mm, im GitHub-Profil und als Vorstellungsfolie | die Plakette hatte bisher keinen Einsatz |
 
 Verworfene Farben: Ziegelrot `#A83028`, Slate `#111820`, Off-White
 `#F0EDE7`, Lime `#00FF66` (für das Logo verworfen, im Dashboard weiter
@@ -161,7 +168,7 @@ Verworfene Farben: Ziegelrot `#A83028`, Slate `#111820`, Off-White
 
 ## Plakette
 
-`master/plakette-jan.svg` (1600×1000, PNG in `export/`), Stand v07
+`master/plakette-jan.svg` (1600×1000, PNG in `export/`), Stand v08
 (08.12.2026), nach dem Muster der Pioneer-Plakette, eigenständig neben dem
 Logo:
 

@@ -1,0 +1,23 @@
+% Vorstellung mit der Plakette, 16:9 -- bauen mit: latexmk -xelatex vorstellung.tex
+% Acht Schritte: Überblick, sechs Stationen, Überblick. Sprechtext: vorstellung-sprechtext.md
+\documentclass[aspectratio=169]{beamer}
+\usepackage{tikz}
+\definecolor{basis}{HTML}{0B131E}
+\setbeamercolor{background canvas}{bg=basis}
+\setbeamertemplate{navigation symbols}{}
+% \station{Schritt}{links}{oben}{rechts}{unten}: Koordinaten wie in plakette-jan.svg (1600 x 1000)
+\newcommand{\station}[5]{\only<#1>{\fill[basis,opacity=.8,even odd rule]
+  (-100,-30) rectangle (1700,1030) [rounded corners=2mm] (#2,#3) rectangle (#4,#5);}}
+\begin{document}
+\begin{frame}<1-8>[plain]
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=.0875mm,y=-.0875mm,xshift=10mm,yshift=-1.25mm]
+  \node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=140mm]{plakette-jan.pdf}};
+  \station{2}{50}{845}{170}{965}    % Logo
+  \station{3}{180}{585}{612}{815}   % Roboter
+  \station{4}{85}{95}{645}{512}     % Kali
+  \station{5}{640}{525}{975}{865}   % Sport
+  \station{6}{1020}{435}{1440}{710} % Beruf
+  \station{7}{925}{75}{1460}{412}   % Figur am Obus
+\end{tikzpicture}
+\end{frame}
+\end{document}

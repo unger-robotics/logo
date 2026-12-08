@@ -1,6 +1,6 @@
 ![Jan Unger: Bus, Roboter, Kraft & Ausdauer, Stock & Klinge](bilder/readme-banner.png)
 
-Meister im Kraftfahrzeugtechniker-Handwerk, der Roboter baut und programmiert.
+Kfz-Mechaniker für Obusse und Dieselbusse, Meister im Kraftfahrzeugtechniker-Handwerk. Ich baue und programmiere Roboter.
 
 ## Projekte
 
@@ -10,7 +10,7 @@ Meister im Kraftfahrzeugtechniker-Handwerk, der Roboter baut und programmiert.
 
 ## Über mich
 
-Ich bin Meister im Kraftfahrzeugtechniker-Handwerk. Aus Diagnose, Datenbus und Mechanik ist mein zweites Feld gewachsen: Roboter, zurzeit eine autonome mobile Plattform mit ROS 2 und ESP32. Zum Ausgleich trainiere ich mit der Kettlebell und laufe, auch Hindernisläufe, Triathlon und Hyrox. Dazu kommt Kali, die philippinische Kampfkunst mit Stock und Klinge.
+Ich bin Kfz-Mechaniker für Obusse und Dieselbusse, Meister im Kraftfahrzeugtechniker-Handwerk. Aus Diagnose, Datenbus und Mechanik ist mein zweites Feld gewachsen: Roboter, zurzeit eine autonome mobile Plattform mit ROS 2 und ESP32. Zum Ausgleich trainiere ich mit der Kettlebell und laufe, auch Hindernisläufe, Triathlon und Hyrox. Dazu kommt Kali, die philippinische Kampfkunst mit Stock und Klinge.
 
 1972 flog mit Pioneer 10 eine Metallplatte ins All. Sie zeigt ohne Worte, wer sie geschickt hat. Das hier ist meine:
 

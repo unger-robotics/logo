@@ -74,7 +74,7 @@ ein Rot `amrred` = `#C1121F` für Tags und Gefahr-Kästen; Code-Farben
 
 | Zeile                 | Bereich    | Steht für                             | Piktogramm               |
 |-----------------------|------------|---------------------------------------|--------------------------|
-| **BUS.**              | Beruf      | Obus; Beruf: Meister im Kraftfahrzeugtechniker-Handwerk | Obus, Seitenansicht, Fahrtrichtung rechts, Stromabnehmer am Fahrdraht |
+| **BUS.**              | Beruf      | Obus – Beruf: Kfz-Mechaniker für Obusse und Dieselbusse, Meister im Kraftfahrzeugtechniker-Handwerk | Obus, Seitenansicht, Fahrtrichtung rechts, Stromabnehmer am Fahrdraht |
 | **ROBOTER.**          | Technik    | AMR-Projekt, Fahrzeugtechnik          | Knickarm mit Greifer     |
 | **KRAFT & AUSDAUER.** | Sport      | Eisen + Laufen, OCR, Triathlon, Hyrox | Kettlebell und Pulslinie |
 | **STOCK & KLINGE.**   | Kampfkunst | Filipino Martial Arts (Kali)          | Stock und Klinge gekreuzt |
@@ -145,7 +145,7 @@ Status-Spruch (WhatsApp-Info, spiegelt das Logo Zeile für Zeile):
 | 07.12.2026 | v05: Kleinform `logo-jan-rund-klein.svg` ohne Code-Streifen | unter 160 px oder 15 mm ist der Streifen nur Textur; Diagonale bleibt als Linie |
 | 07.12.2026 | Plakette v05: Werkstatt-Gruppe (Ring-Maul-Schlüssel, CAN-Signal) | der Beruf kam nur als Bus-Umriss vor; Schlüssel rot als Gerät, CAN in Cyan |
 | 07.12.2026 | Plakette v05: Figur mit Stock in Grundstellung, Schlüssel in der anderen Hand | erhobener Stock zum Bus las sich wie Winken |
-| 07.12.2026 | v06: Obus statt Bus, in Logo und Plakette Fahrtrichtung links | Obus für den Beruf (Meister im Kraftfahrzeugtechniker-Handwerk) statt „ÖPNV“; gespiegelt, weil Stange und Draht über dem Heck an den Code-Streifen stießen |
+| 07.12.2026 | v06: Obus statt Bus, in Logo und Plakette Fahrtrichtung links | Obus für den Beruf (Kfz-Mechaniker für Obusse und Dieselbusse) statt „ÖPNV“; gespiegelt, weil Stange und Draht über dem Heck an den Code-Streifen stießen |
 | 07.12.2026 | v06: ein Stromabnehmer, ein Fahrdraht statt zwei Stangen an zweipoliger Fahrleitung | Seitenansicht: beide Stangen und Drähte decken sich (Entscheidung nach Entwurf) |
 | 07.12.2026 | v06: drei Berufs-Piktogramme Diagnose, Datenbus, Mechanik | Beruf als drei Ebenen: vom Laptop über den CAN-Bus zum Zahnrad |
 | 07.12.2026 | v06: Diagnose nur Laptop, ohne Kabel und ohne CAN-Signal | Stecker las sich als Maus, Signal überfrachtete den Bildschirm |
@@ -163,7 +163,7 @@ Status-Spruch (WhatsApp-Info, spiegelt das Logo Zeile für Zeile):
 | 08.12.2026 | v08: Plakette mit neuer Medaille, als Schild 320 × 200 mm, im GitHub-Profil und als Vorstellungsfolie | die Plakette hatte bisher keinen Einsatz |
 | 08.12.2026 | v08: Beamer-Inhaltsfolie hell: Weiß, Text `#1A2430`, Titel Basis, Aufzählung `#007A99`, Fuß `#5C6E82` (Notiz-Farben); Titelfolie bleibt Rot, Vorstellung Basis | Inhalt auf Hell liest sich im Hörsaal besser; Kontrast auf Weiß 15,7:1, 4,95:1, 5,2:1 [eigene Rechnung, WCAG 2] |
 | 08.12.2026 | Kein Ortsbezug: [Ort] aus Texten, Mastern (Beschreibung) und den v08-PDFs entfernt; `dokumente/` nur noch v08, ältere PDFs und Generatoren nur in der Git-Historie | Logo und Profil ohne Wohnort; alte Fassungen werden nicht mehr gebraucht |
-| 08.12.2026 | Berufsbezeichnung überall „Meister im Kraftfahrzeugtechniker-Handwerk“; ersetzt „Kfz-Mechatroniker (Meister)“ und „Kfz-Meister“ | genaue Bezeichnung des Meistertitels |
+| 08.12.2026 | Obus – Beruf überall „Kfz-Mechaniker für Obusse und Dieselbusse, Meister im Kraftfahrzeugtechniker-Handwerk“; ersetzt „Kfz-Mechatroniker (Meister)“ und „Kfz-Meister“ (in den v08-PDFs mit „—“, „–“ fehlt in deren Schrift) | Beruf: Kfz-Mechaniker in der Buswerkstatt eines Verkehrsbetriebs; Abschluss: Meistertitel im Kraftfahrzeugtechniker-Handwerk |
 
 Verworfene Farben: Ziegelrot `#A83028`, Slate `#111820`, Off-White
 `#F0EDE7`, Lime `#00FF66` (für das Logo verworfen, im Dashboard weiter

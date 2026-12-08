@@ -1,6 +1,6 @@
 # logo3 — Logo „Bus. Roboter. Kraft & Ausdauer. Stock & Klinge.“
 
-Persönliches Logo, Stand v07 (08.12.2026): zwei Seiten einer Medaille,
+Persönliches Logo, Stand v08 (08.12.2026), großes Logo v07: zwei Seiten einer Medaille,
 oben links Sport auf Rot, unten rechts Technik auf Basis. Vier Piktogramme
 für Beruf, Robotik, Sport und Kampfkunst: Obus, Roboterarm, Kettlebell mit
 Pulslinie, Stock und Klinge. Für unter 160 px eine Kleinform ohne
@@ -32,8 +32,8 @@ keine Dark-Mode-Variante; einzige Varianten sind Kleinform und Favicon.
 - Unter 48 px (Browser-Tab): `export/logo-jan-favicon-*`, Website-Satz in
   `formate/website/`.
 - Druck und beliebige Größen: `master/logo-jan-*.svg`.
-- WhatsApp-Info: „Schrauben. Coden. Stemmen. Laufen. Stock & Klinge.
-  Status: grün."
+- WhatsApp-Info (Status-Spruch): „Two sides, one medal: iron & blade.
+  Trolleybus & robot.“
 
 ## Kennwerte
 

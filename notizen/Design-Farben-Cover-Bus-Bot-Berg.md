@@ -118,9 +118,10 @@ und Fahrdraht bis 96 px klar, bei 64 px als Strich über dem Dach. Kontrast
 [eigene Rechnung, WCAG 2]: Cyan auf Basis 12,1:1, Linienrot auf Basis
 4,96:1, Basis auf Rot 3,0:1.
 
-Status-Spruch (WhatsApp-Info, spiegelt das Logo Zeile für Zeile):
+Status-Spruch (WhatsApp-Info, liest das Logo als zwei Seiten einer Medaille:
+Sport mit Kettlebell und Klinge, Technik mit Obus und Roboterarm):
 
-> Schrauben. Coden. Stemmen. Laufen. Stock & Klinge. Status: grün.
+> Two sides, one medal: iron & blade. Trolleybus & robot.
 
 ## Entscheidungslog
 
@@ -165,6 +166,7 @@ Status-Spruch (WhatsApp-Info, spiegelt das Logo Zeile für Zeile):
 | 08.12.2026 | Kein Ortsbezug: [Ort] aus Texten, Mastern (Beschreibung) und den v08-PDFs entfernt; `dokumente/` nur noch v08, ältere PDFs und Generatoren nur in der Git-Historie | Logo und Profil ohne Wohnort; alte Fassungen werden nicht mehr gebraucht |
 | 08.12.2026 | Obus – Beruf überall „Kfz-Mechaniker für Obusse und Dieselbusse, Meister im Kraftfahrzeugtechniker-Handwerk“; ersetzt „Kfz-Mechatroniker (Meister)“ und „Kfz-Meister“ (in den v08-PDFs mit „—“, „–“ fehlt in deren Schrift) | Beruf: Kfz-Mechaniker in der Buswerkstatt eines Verkehrsbetriebs; Abschluss: Meistertitel im Kraftfahrzeugtechniker-Handwerk |
 | 08.12.2026 | Plakette v08: Figur mit Laptop am Wagen rechts neben die Front des Obus, Kabel durch Tür 1 zur Diagnosebuchse am Fahrerarbeitsplatz; Maßstab und Bahnende wandern mit (`FIGUR_DX` in `obus_beruf.py`) | die OBD-Buchse sitzt am Fahrerarbeitsplatz, nicht am Heck; neben der Front verdeckt die Szene den Obus nicht |
+| 08.12.2026 | Status-Spruch „Two sides, one medal: iron & blade. Trolleybus & robot.“; ersetzt „Schrauben. Coden. Stemmen. Laufen. Stock & Klinge. Status: grün.“; im Styleguide v08 auf S. 8, in der Präsentation v08 auf S. 2 | Spruch folgt der Medaille wie das Logo seit v04: eine Zeile je Seite statt fünf Tätigkeiten |
 
 Verworfene Farben: Ziegelrot `#A83028`, Slate `#111820`, Off-White
 `#F0EDE7`, Lime `#00FF66` (für das Logo verworfen, im Dashboard weiter

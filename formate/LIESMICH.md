@@ -12,7 +12,7 @@ Das große Logo bleibt auf Stand v07. Die Plakette bekommt nur eine neue Medaill
 | formate/github | social-preview.png | je Repository: Settings, Social preview |
 | formate/website | kopfbild, og-bild.png, Favicon-Dateien | Seitenkopf, Link-Vorschau, Browser-Tab |
 | formate/deckblatt | deckblatt-a4.tex | Titel oben in der Datei eintragen |
-| formate/schild | zwei PDFs | Schild 320 x 200 mm, 3 mm Beschnitt |
+| formate/schild-direktdruck-alu | zwei PDFs, liesmich.md | Schild 320 x 200 mm, Direktdruck auf Aluminium, 3 mm Beschnitt |
 | formate/github-profil | README.md, bilder/ | Inhalt für das Repository unger-robotics/unger-robotics |
 | formate/vorstellung | vorstellung.pdf, Sprechtext | Plakette in acht Klicks |
 

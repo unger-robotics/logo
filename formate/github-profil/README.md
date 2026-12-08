@@ -1,6 +1,6 @@
 ![Jan Unger: Bus, Roboter, Kraft & Ausdauer, Stock & Klinge](bilder/readme-banner.png)
 
-Kfz-Mechaniker für Obusse und Dieselbusse, Meister im Kraftfahrzeugtechniker-Handwerk. Ich baue und programmiere Roboter.
+Ich warte und repariere Obusse und Dieselbusse und baue Roboter.
 
 ## Projekte
 

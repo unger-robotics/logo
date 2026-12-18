@@ -2,7 +2,7 @@
 
 Diese Datei sammelt Probleme beim PDF-Build (`make` im Root → `pandoc` + `xelatex`)
 und zeigt, wie Style (`amr-notes-style.tex`), Filter (`latex/*.lua`) und Helfer
-(`latex/*.py`) sie lösen. Die Schreibregeln für Notizen stehen in der Root-`CLAUDE.md`
+(`latex/*.py`) sie lösen. Die Schreibregeln für Notizen stehen in der Root-`README.md`
 unter „Schreibregeln für Notizen, die der Build verlangt“.
 
 Die Notizen liegen eine Ebene tief in Themenordnern `docs/<ordner>/` (projekt,
@@ -18,7 +18,7 @@ clean` löscht es. Ausnahme ist die Aufgabenstellung `docs/projekt/RC-Servo-Robo
 ohne `.md`. Nach jeder Änderung an Style oder Filter erst neu bauen
 (`make -B docs/<ordner>/<notiz>.pdf`), dann Fehler suchen.
 
-**Abschnittsnummern sind fest.** Filter, Style und `CLAUDE.md` verweisen darauf
+**Abschnittsnummern sind fest.** Filter, Style und `README.md` verweisen darauf
 (z. B. `loesungen.lua` → §12, `querformat.lua` → §10). Neue Themen bekommen die
 nächste freie Nummer am Ende.
 
@@ -199,7 +199,7 @@ ist der ganze Kasten ein Absatz und landet im Titel.
 - Im Kasten echte Listen (`> 1.`, `> -`), sonst laufen Zeilen zu einem Absatz
   zusammen.
 
-Siehe Root-`CLAUDE.md`, Punkt „Callouts“.
+Siehe Root-`README.md`, Punkt „Callouts“.
 
 **Prüfen:**
 

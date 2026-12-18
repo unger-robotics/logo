@@ -2,7 +2,7 @@
 
 Die Notizen sind keine wissenschaftlichen Arbeiten. Aus dem wissenschaftlichen
 Arbeiten gelten für jede Notiz sechs Regeln. Wie eine Angabe je Quellenart
-aussieht, steht in der Root-`CLAUDE.md` unter „Quellenregel“.
+aussieht, steht in der Root-`README.md` unter „Quellenregel“.
 
 - **Belegen:** Jede fremde Zahl, jeder Grenzwert und jede Pinbelegung bekommt
   Quelle und Stelle.

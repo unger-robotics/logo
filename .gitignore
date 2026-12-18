@@ -12,3 +12,6 @@ latex/*.out
 
 # Python-Umgebung der Skripte (python3 -m venv skripte/.venv, Pakete aus skripte/requirements.txt)
 skripte/.venv/
+
+# Privat: Angebote und Schriftverkehr (nur lokal)
+dokumente/AN[0-9]*.pdf

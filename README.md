@@ -17,7 +17,7 @@ keine Dark-Mode-Variante; einzige Varianten sind Kleinform und Favicon.
 | `master/`    | Logo-Master als SVG: `logo-jan-{quadrat,status,rund,rund-klein,favicon}.svg` (Quadrat 1080×1080 kreissicher, Hochformat 1080×1920, Kreisbeschnitt, Kleinform, Favicon); PNG-Master daraus gerendert; `plakette-jan.svg`; `piktogramm-{obus,kettlebell,stock-klinge,roboterarm,diagnose,datenbus,mechanik}.svg` |
 | `export/`    | Upload-Kopien der Master (GitHub, Google, Handy, WhatsApp), runde Logos mit transparentem Hintergrund (1080/512/256 px), Kleinform (256/128/64 px, PDF), Favicon (48/32/16 px), `plakette-jan.png` |
 | `formate/`   | Titelflächen für Beamer, GitHub, Website und Deckblatt; Plakette als Schild, im GitHub-Profil und als Vorstellung (`LIESMICH.md`) |
-| `dokumente/` | Präsentation und Styleguide v08 (ältere Fassungen nur in der Git-Historie), AMR-Farbdesign-Blatt, Druckvorlage für das Schild 320 × 200 mm |
+| `dokumente/` | Präsentation und Styleguide v08 (ältere Fassungen nur in der Git-Historie), AMR-Farbdesign-Blatt, Druckvorlage für das Schild 320 × 200 mm, Vorlage `Pioneer-Plakette.png` (NASA, gemeinfrei) |
 | `notizen/`   | Farb-Doku mit Entscheidungslog (Quelle der Wahrheit) und weitere Notizen; PDFs baut `make` |
 | `latex/`     | Notiz-Pipeline (pandoc/XeLaTeX), übernommen aus `projekts/rc-servo-roboterarm` |
 | `skripte/`   | Generatoren: Obus und Beruf-Gruppe, Exporte, Kleinform, QR-Code |

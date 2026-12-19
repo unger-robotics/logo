@@ -272,6 +272,7 @@ Obsidian:
 | ohne `width`, `{width=100%}`, `{.quer}`                   | eigene Querformatseite, Breite `\linewidth`, Höhe höchstens `0.8\textheight`    |
 | `{width=70%}` (unter 100 %), `{width=8cm}`, `{.hoch}`     | im Hochformat an Ort und Stelle, Höhe höchstens `0.7\textheight`                |
 | Block in `::: quer` … `:::` (Tabelle, Code)               | eigene Querformatseite mit den Überschriften direkt davor                       |
+| Block in `::: {.quer .eng}` … `:::`                       | wie `::: quer`, dazu `\tabcolsep` 3pt für Tabellen mit sehr vielen Spalten     |
 
 Querformat nur für Inhalt, der im Hochformat nicht passt (Entscheidung
 07.12.2026): breite Schaltpläne, Tabellen mit vielen Spalten. Eine Grafik, die

@@ -24,7 +24,7 @@
 
 if not FORMAT:match("latex") then return {} end
 
-local LANG = 20                  -- ab so vielen Zeichen auch nach „-“ und „.“
+local LANG = 20                  -- ab so vielen Zeichen auch nach „-“ (nie nach „.“, siehe 5.)
 local UEBERSCHRIFT = 3           -- \baselineskip je Überschrift (wie §14)
 local ZEICHEN_JE_TEXTZEILE = 95  -- Pagella 11pt
 local KASTENANFANG = 4.5         -- Abstand, Innenrand und drei Zeilen des Kastens

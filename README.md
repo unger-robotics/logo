@@ -19,7 +19,7 @@ keine Dark-Mode-Variante; einzige Varianten sind Kleinform und Favicon.
 | `formate/`   | Titelflächen für Beamer, GitHub, Website und Deckblatt; Plakette als Schild, im GitHub-Profil und als Vorstellung (`LIESMICH.md`) |
 | `dokumente/` | Präsentation und Styleguide v08 (ältere Fassungen nur in der Git-Historie), AMR-Farbdesign-Blatt, Druckvorlage für das Schild 320 × 200 mm, Vorlage `Pioneer-Plakette.png` (NASA, gemeinfrei) |
 | `notizen/`   | Farb-Doku mit Entscheidungslog (Quelle der Wahrheit) und weitere Notizen; PDFs baut `make` |
-| `latex/`     | Notiz-Pipeline (pandoc/XeLaTeX), übernommen aus `projekts/rc-servo-roboterarm` |
+| `latex/`     | Notiz-Pipeline (pandoc/XeLaTeX); Werkzeuge gleich mit den Repositorys schreiben_md_pdf und roboterarm, abgeglichen am 19.12.2026. Änderungen zuerst in schreiben_md_pdf an der Testnotiz prüfen, hier an `notizen/testnotiz.md` |
 | `skripte/`   | Generatoren: Obus und Beruf-Gruppe, Exporte, Kleinform, QR-Code |
 
 ## Verwenden
@@ -73,7 +73,7 @@ Gelten für jede Notiz in `notizen/`; „§“ meint die Abschnitte von `latex/B
 - Messwerte als `\qty{12}{\volt}`, Bereiche als `\qtyrange{0,5}{1}{\volt}`, Einheiten allein als `\unit{\ohm}`. Eigene Einheiten (`\oszidiv`, `\amperehour`, `\baud` …) sind im Style deklariert; nicht `\div` für Oszi-„Div“ verwenden.
 - Inline-Mathe darf `$…$` oder `\(…\)` sein.
 - Tiefgestellte Ziffern als `$\mathrm{C_3H_2F_4}$`, nicht als Unicode `₃`. Griechisch außerhalb von `\mathrm`: `\mathrm{k}\Omega` (§11).
-- SVG-Grafiken als eigener Absatz mit Alt-Text: `![Bildunterschrift](images/datei.svg){width=100%}` (oder `{.quer}`) gibt eine Querformatseite, `{width=70%}` (unter 100 %, oder cm/mm/in/pt) setzt die Grafik skaliert in den Text, `{.hoch}` in voller Breite. Breite Tabellen kommen in einen Block `::: quer … :::`. Die SVG selbst nur mit `viewBox`, ohne feste `width`/`height`. Nie `![[images/datei.svg]]` (§10).
+- SVG-Grafiken als eigener Absatz mit Alt-Text: `![Bildunterschrift](images/datei.svg){width=100%}` (oder `{.quer}`) gibt eine Querformatseite, `{width=70%}` (unter 100 %, oder cm/mm/in/pt) setzt die Grafik skaliert in den Text, `{.hoch}` in voller Breite. Breite Tabellen kommen in einen Block `::: quer … :::`, Tabellen mit sehr vielen Spalten in `::: {.quer .eng} … :::` (engerer Spaltenabstand). Die SVG selbst nur mit `viewBox`, ohne feste `width`/`height`. Nie `![[images/datei.svg]]` (§10).
 - Ein Einleitungssatz direkt vor Codeblock, Tabelle, Grafik, Zitat oder Callout endet auf „:“. Nur dann hält der Build ihn samt Überschrift mit dem Block zusammen (§14, §16, §19).
 - Lösungen in `<details><summary>Lösung</summary> … </details>`; das Kurzlabel des Sprungknopfs kommt aus der letzten Überschrift `Aufgabe <Kennung>` (§12).
 - Fehlt ein Zeichen in der Schrift, eine `\newunicodechar`-Zeile im Glyphen-Fallback-Block des Styles ergänzen (§2).

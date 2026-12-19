@@ -25,14 +25,33 @@
 --     Ein Fenced Div mit der Klasse quer (etwa um eine breite Tabelle) kommt
 --     ebenfalls auf eine eigene Querformatseite, Überschriften direkt davor
 --     wandern mit. Nur für Inhalte, die im Hochformat nicht in die Textbreite
---     passen (E10, 07.12.2026).
+--     passen (E10, 07.12.2026). Mit ::: {.quer .eng} sinkt dort \tabcolsep
+--     auf 3pt: für Tabellen mit sehr vielen Spalten (FMEA mit 14 Spalten in
+--     Dokument 20), deren schmale Zahlenspalten sonst überlaufen (13.12.2026).
 
 if not FORMAT:match("latex") then return {} end
+
+-- Der Pfad landet in rohem \includegraphics; --resource-path wirkt darauf nicht,
+-- und xelatex läuft in einem Temp-Verzeichnis. Darum hier über den Resource-Path
+-- (Makefile: --resource-path=doku) auf einen absoluten Pfad auflösen.
+local function aufloesen(pfad)
+  if pandoc.path.is_absolute(pfad) then return pfad end
+  local cwd = pandoc.system.get_working_directory()
+  for _, dir in ipairs(PANDOC_STATE.resource_path or {}) do
+    local kandidat = pandoc.path.join({ dir, pfad })
+    if not pandoc.path.is_absolute(kandidat) then
+      kandidat = pandoc.path.join({ cwd, kandidat })
+    end
+    local f = io.open(kandidat, "r")
+    if f then f:close(); return pandoc.path.normalize(kandidat) end
+  end
+  return pfad
+end
 
 local function svg_zu_pdf(src)
   if src:match("^https?://") then return nil end
   local stamm = src:match("^(.*)%.[sS][vV][gG]$")
-  return stamm and (stamm .. ".pdf") or nil
+  return stamm and aufloesen(stamm .. ".pdf") or nil
 end
 
 local function latex(bloecke)
@@ -150,6 +169,9 @@ end
 local function quer_div(b, ueberschriften)
   local aus = pandoc.List({ pandoc.RawBlock("latex", "\\begin{landscape}") })
   aus:extend(ueberschriften)
+  if b.classes:includes("eng") then
+    aus:insert(pandoc.RawBlock("latex", "\\setlength{\\tabcolsep}{3pt}"))
+  end
   aus:extend(b.content)
   aus:insert(pandoc.RawBlock("latex", "\\end{landscape}"))
   return aus

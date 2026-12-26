@@ -6,7 +6,7 @@ Ich warte und repariere Obusse und Dieselbusse und baue Roboter.
 
 - [amr-projekt](https://github.com/unger-robotics/amr-projekt): autonome mobile Roboterplattform mit ROS 2, ESP32-S3 und micro-ROS
 - [c_algorithmen](https://github.com/unger-robotics/c_algorithmen): klassische Algorithmen in C, Schritt für Schritt animiert
-- [grundlagen-in-c](https://github.com/unger-robotics/grundlagen-in-c): Beispielprogramme zu den Grundlagen von C und C++
+- [grundlagen_in_c](https://github.com/unger-robotics/grundlagen_in_c): Beispielprogramme zu den Grundlagen von C und C++
 
 ## Über mich
 
